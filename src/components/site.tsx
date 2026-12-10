@@ -904,6 +904,7 @@ export function Site() {
                 <li key={item.slug}>
                   <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
                     <span className="block text-base font-semibold">{item.h1}</span>
+                    <span className="mt-1 block text-sm text-mist">{item.distance}</span>
                   </a>
                 </li>
               ))}

@@ -14,13 +14,14 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "de", label: "Deutsch" },
 ];
 
-const ui: Record<Lang, { home: string; book: string; others: string; confirm: string; back: string }> = {
+const ui: Record<Lang, { home: string; book: string; others: string; confirm: string; back: string; about: string }> = {
   en: {
     home: "Home",
     book: "Check availability & price",
     others: "Other airport routes",
     confirm: "Availability and the exact price are confirmed on WhatsApp.",
     back: "Private transfer both ways. Flight monitoring and child seats on request. Cash or card.",
+    about: "About",
   },
   el: {
     home: "Αρχική",
@@ -28,6 +29,7 @@ const ui: Record<Lang, { home: string; book: string; others: string; confirm: st
     others: "Άλλες διαδρομές",
     confirm: "Η διαθεσιμότητα και η ακριβής τιμή επιβεβαιώνονται στο WhatsApp.",
     back: "Ιδιωτική μεταφορά και προς τις δύο κατευθύνσεις. Παρακολούθηση πτήσης και παιδικά καθίσματα κατόπιν αιτήματος. Μετρητά ή κάρτα.",
+    about: "Περίπου",
   },
   pl: {
     home: "Start",
@@ -35,6 +37,7 @@ const ui: Record<Lang, { home: string; book: string; others: string; confirm: st
     others: "Inne trasy",
     confirm: "Dostępność i dokładną cenę potwierdzamy na WhatsApp.",
     back: "Prywatny transfer w obie strony. Śledzenie lotu i foteliki na życzenie. Gotówka lub karta.",
+    about: "Około",
   },
   fr: {
     home: "Accueil",
@@ -42,6 +45,7 @@ const ui: Record<Lang, { home: string; book: string; others: string; confirm: st
     others: "Autres trajets",
     confirm: "La disponibilité et le prix exact sont confirmés sur WhatsApp.",
     back: "Transfert privé dans les deux sens. Suivi de vol et sièges enfants sur demande. Espèces ou carte.",
+    about: "Environ",
   },
   he: {
     home: "דף הבית",
@@ -49,6 +53,7 @@ const ui: Record<Lang, { home: string; book: string; others: string; confirm: st
     others: "מסלולים נוספים",
     confirm: "הזמינות והמחיר המדויק מאושרים ב-WhatsApp.",
     back: "הסעה פרטית לשני הכיוונים. מעקב טיסה ומושבי תינוק לפי בקשה. מזומן או כרטיס.",
+    about: "בערך",
   },
   de: {
     home: "Start",
@@ -56,6 +61,7 @@ const ui: Record<Lang, { home: string; book: string; others: string; confirm: st
     others: "Weitere Strecken",
     confirm: "Verfügbarkeit und genauer Preis werden per WhatsApp bestätigt.",
     back: "Privater Transfer in beide Richtungen. Flugüberwachung und Kindersitze auf Anfrage. Bar oder Karte.",
+    about: "Etwa",
   },
 };
 
@@ -115,7 +121,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight">{page.h1}</h1>
         <p className="mt-4 text-base leading-relaxed text-mist">
-          Private taxi from {page.from} to any hotel, villa or address in {page.to}. The driver monitors the flight and meets you at arrivals.
+          Private taxi from {page.from} to any hotel, villa or address in {page.to}. {t.about} {page.distance}. The driver monitors the flight and meets you at arrivals.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-cream">{t.confirm}</p>
         <p className="mt-3 text-sm leading-relaxed text-mist">{t.back}</p>

@@ -5,6 +5,7 @@ export type TransferPage = {
   h1: string;
   from: string;
   to: string;
+  distance: string;
 };
 
 export const transferPages: TransferPage[] = [
@@ -16,6 +17,7 @@ export const transferPages: TransferPage[] = [
     h1: "Larnaca Airport to Ayia Napa",
     from: "Larnaca Airport (LCA)",
     to: "Ayia Napa",
+    distance: "60 km",
   },
   {
     slug: "larnaca-airport-to-protaras",
@@ -25,6 +27,7 @@ export const transferPages: TransferPage[] = [
     h1: "Larnaca Airport to Protaras",
     from: "Larnaca Airport (LCA)",
     to: "Protaras",
+    distance: "75 km",
   },
   {
     slug: "paphos-airport-to-ayia-napa",
@@ -34,6 +37,7 @@ export const transferPages: TransferPage[] = [
     h1: "Paphos Airport to Ayia Napa",
     from: "Paphos Airport (PFO)",
     to: "Ayia Napa",
+    distance: "165 km",
   },
   {
     slug: "paphos-airport-to-protaras",
@@ -43,6 +47,7 @@ export const transferPages: TransferPage[] = [
     h1: "Paphos Airport to Protaras",
     from: "Paphos Airport (PFO)",
     to: "Protaras",
+    distance: "175 km",
   },
 ];
 
