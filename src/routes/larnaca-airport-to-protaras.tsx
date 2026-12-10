@@ -1,0 +1,23 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { TransferPageView } from "@/components/transfer-page";
+import { transferBySlug, transferUrl } from "@/transfer-pages";
+
+const page = transferBySlug("larnaca-airport-to-protaras");
+
+export const Route = createFileRoute("/larnaca-airport-to-protaras")({
+  head: () => ({
+    meta: [
+      { title: page.title },
+      { name: "description", content: page.description },
+      { property: "og:title", content: page.title },
+      { property: "og:description", content: page.description },
+      { property: "og:url", content: transferUrl(page.slug) },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://napaprotransfer.com/fleet/seaside.jpg" },
+    ],
+    links: [{ rel: "canonical", href: transferUrl(page.slug) }],
+  }),
+  component: function LarnacaProtaras() {
+    return <TransferPageView page={page} />;
+  },
+});

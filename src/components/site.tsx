@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { GOOGLE_REVIEW, PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
+import { transferPages } from "@/transfer-pages";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 
 const LANG_KEY = "npt-lang";
@@ -31,6 +32,14 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "de", label: "Deutsch" },
 ];
 
+const routeHeading: Record<Lang, string> = {
+  en: "Airport routes",
+  el: "Διαδρομές αεροδρομίου",
+  pl: "Trasy lotniskowe",
+  fr: "Trajets aéroport",
+  he: "מסלולי שדה תעופה",
+  de: "Flughafenstrecken",
+};
 const photos = [
   "/fleet/hero-sedan.jpg",
   "/fleet/hotel-sedan.jpg",
@@ -884,6 +893,24 @@ export function Site() {
               {t.bookBig}
             </button>
           </form>
+          </div>
+        </section>
+
+        <section id="routes" className="border-t border-line">
+          <div className="mx-auto max-w-5xl px-4 py-14">
+            <h2 className="text-center text-3xl font-semibold">{routeHeading[lang]}</h2>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {transferPages.map((item) => (
+                <li key={item.slug}>
+                  <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
+                    <span className="block text-base font-semibold">{item.h1}</span>
+                    <span className="mt-1 block text-sm text-mist">
+                      {item.distance} · {item.time}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

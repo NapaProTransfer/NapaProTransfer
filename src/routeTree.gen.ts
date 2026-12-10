@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LarnacaAirportToAyiaNapaRouteImport } from './routes/larnaca-airport-to-ayia-napa'
+import { Route as LarnacaAirportToProtarasRouteImport } from './routes/larnaca-airport-to-protaras'
+import { Route as PaphosAirportToAyiaNapaRouteImport } from './routes/paphos-airport-to-ayia-napa'
+import { Route as PaphosAirportToProtarasRouteImport } from './routes/paphos-airport-to-protaras'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LarnacaAirportToAyiaNapaRoute =
+  LarnacaAirportToAyiaNapaRouteImport.update({
+    id: '/larnaca-airport-to-ayia-napa',
+    path: '/larnaca-airport-to-ayia-napa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LarnacaAirportToProtarasRoute =
+  LarnacaAirportToProtarasRouteImport.update({
+    id: '/larnaca-airport-to-protaras',
+    path: '/larnaca-airport-to-protaras',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PaphosAirportToAyiaNapaRoute = PaphosAirportToAyiaNapaRouteImport.update({
+  id: '/paphos-airport-to-ayia-napa',
+  path: '/paphos-airport-to-ayia-napa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaphosAirportToProtarasRoute = PaphosAirportToProtarasRouteImport.update({
+  id: '/paphos-airport-to-protaras',
+  path: '/paphos-airport-to-protaras',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/larnaca-airport-to-ayia-napa': typeof LarnacaAirportToAyiaNapaRoute
+  '/larnaca-airport-to-protaras': typeof LarnacaAirportToProtarasRoute
+  '/paphos-airport-to-ayia-napa': typeof PaphosAirportToAyiaNapaRoute
+  '/paphos-airport-to-protaras': typeof PaphosAirportToProtarasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/larnaca-airport-to-ayia-napa': typeof LarnacaAirportToAyiaNapaRoute
+  '/larnaca-airport-to-protaras': typeof LarnacaAirportToProtarasRoute
+  '/paphos-airport-to-ayia-napa': typeof PaphosAirportToAyiaNapaRoute
+  '/paphos-airport-to-protaras': typeof PaphosAirportToProtarasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/larnaca-airport-to-ayia-napa': typeof LarnacaAirportToAyiaNapaRoute
+  '/larnaca-airport-to-protaras': typeof LarnacaAirportToProtarasRoute
+  '/paphos-airport-to-ayia-napa': typeof PaphosAirportToAyiaNapaRoute
+  '/paphos-airport-to-protaras': typeof PaphosAirportToProtarasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/larnaca-airport-to-ayia-napa'
+    | '/larnaca-airport-to-protaras'
+    | '/paphos-airport-to-ayia-napa'
+    | '/paphos-airport-to-protaras'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/larnaca-airport-to-ayia-napa'
+    | '/larnaca-airport-to-protaras'
+    | '/paphos-airport-to-ayia-napa'
+    | '/paphos-airport-to-protaras'
+  id:
+    | '__root__'
+    | '/'
+    | '/larnaca-airport-to-ayia-napa'
+    | '/larnaca-airport-to-protaras'
+    | '/paphos-airport-to-ayia-napa'
+    | '/paphos-airport-to-protaras'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LarnacaAirportToAyiaNapaRoute: typeof LarnacaAirportToAyiaNapaRoute
+  LarnacaAirportToProtarasRoute: typeof LarnacaAirportToProtarasRoute
+  PaphosAirportToAyiaNapaRoute: typeof PaphosAirportToAyiaNapaRoute
+  PaphosAirportToProtarasRoute: typeof PaphosAirportToProtarasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/larnaca-airport-to-ayia-napa': {
+      id: '/larnaca-airport-to-ayia-napa'
+      path: '/larnaca-airport-to-ayia-napa'
+      fullPath: '/larnaca-airport-to-ayia-napa'
+      preLoaderRoute: typeof LarnacaAirportToAyiaNapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/larnaca-airport-to-protaras': {
+      id: '/larnaca-airport-to-protaras'
+      path: '/larnaca-airport-to-protaras'
+      fullPath: '/larnaca-airport-to-protaras'
+      preLoaderRoute: typeof LarnacaAirportToProtarasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paphos-airport-to-ayia-napa': {
+      id: '/paphos-airport-to-ayia-napa'
+      path: '/paphos-airport-to-ayia-napa'
+      fullPath: '/paphos-airport-to-ayia-napa'
+      preLoaderRoute: typeof PaphosAirportToAyiaNapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paphos-airport-to-protaras': {
+      id: '/paphos-airport-to-protaras'
+      path: '/paphos-airport-to-protaras'
+      fullPath: '/paphos-airport-to-protaras'
+      preLoaderRoute: typeof PaphosAirportToProtarasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LarnacaAirportToAyiaNapaRoute: LarnacaAirportToAyiaNapaRoute,
+  LarnacaAirportToProtarasRoute: LarnacaAirportToProtarasRoute,
+  PaphosAirportToAyiaNapaRoute: PaphosAirportToAyiaNapaRoute,
+  PaphosAirportToProtarasRoute: PaphosAirportToProtarasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
