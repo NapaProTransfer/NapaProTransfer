@@ -14,53 +14,47 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "de", label: "Deutsch" },
 ];
 
-const ui: Record<Lang, { home: string; book: string; others: string; priceNote: string; ask: string; back: string }> = {
+const ui: Record<Lang, { home: string; book: string; others: string; confirm: string; back: string }> = {
   en: {
     home: "Home",
-    book: "Check availability on WhatsApp",
+    book: "Check availability & price",
     others: "Other airport routes",
-    priceNote: "Standard €63–€75 · Big taxi €80–€100 · V-Class €90–€130. The exact price depends on the address, passengers and luggage.",
-    ask: "The exact price is confirmed on WhatsApp before you travel. This is a long-distance transfer, not the short Larnaca fare.",
+    confirm: "Availability and the exact price are confirmed on WhatsApp.",
     back: "Private transfer both ways. Flight monitoring and child seats on request. Cash or card.",
   },
   el: {
     home: "Αρχική",
-    book: "Διαθεσιμότητα στο WhatsApp",
+    book: "Διαθεσιμότητα και τιμή",
     others: "Άλλες διαδρομές",
-    priceNote: "Standard €63–€75 · Big taxi €80–€100 · V-Class €90–€130. Η ακριβής τιμή εξαρτάται από τη διεύθυνση, τα άτομα και τις αποσκευές.",
-    ask: "Η ακριβής τιμή επιβεβαιώνεται στο WhatsApp. Είναι μεγάλη διαδρομή, όχι η σύντομη από Λάρνακα.",
+    confirm: "Η διαθεσιμότητα και η ακριβής τιμή επιβεβαιώνονται στο WhatsApp.",
     back: "Ιδιωτική μεταφορά και προς τις δύο κατευθύνσεις. Παρακολούθηση πτήσης και παιδικά καθίσματα κατόπιν αιτήματος. Μετρητά ή κάρτα.",
   },
   pl: {
     home: "Start",
-    book: "Dostępność na WhatsApp",
+    book: "Dostępność i cena",
     others: "Inne trasy",
-    priceNote: "Standard 63–75 € · Big taxi 80–100 € · V-Class 90–130 €. Dokładna cena zależy od adresu, osób i bagażu.",
-    ask: "Dokładną cenę potwierdzamy na WhatsApp. To długa trasa, nie krótki transfer z Larnaki.",
+    confirm: "Dostępność i dokładną cenę potwierdzamy na WhatsApp.",
     back: "Prywatny transfer w obie strony. Śledzenie lotu i foteliki na życzenie. Gotówka lub karta.",
   },
   fr: {
     home: "Accueil",
-    book: "Disponibilité sur WhatsApp",
+    book: "Disponibilité et prix",
     others: "Autres trajets",
-    priceNote: "Standard 63–75 € · Big taxi 80–100 € · V-Class 90–130 €. Le prix exact dépend de l'adresse, des passagers et des bagages.",
-    ask: "Le prix exact est confirmé sur WhatsApp. C'est un long trajet, pas le tarif court depuis Larnaca.",
+    confirm: "La disponibilité et le prix exact sont confirmés sur WhatsApp.",
     back: "Transfert privé dans les deux sens. Suivi de vol et sièges enfants sur demande. Espèces ou carte.",
   },
   he: {
     home: "דף הבית",
-    book: "זמינות ב-WhatsApp",
+    book: "זמינות ומחיר",
     others: "מסלולים נוספים",
-    priceNote: "סטנדרט 63–75€ · Big taxi 80–100€ · V-Class 90–130€. המחיר המדויק תלוי בכתובת, בנוסעים ובמזוודות.",
-    ask: "המחיר המדויק מאושר ב-WhatsApp. זו נסיעה ארוכה, לא התעריף הקצר מלרנקה.",
+    confirm: "הזמינות והמחיר המדויק מאושרים ב-WhatsApp.",
     back: "הסעה פרטית לשני הכיוונים. מעקב טיסה ומושבי תינוק לפי בקשה. מזומן או כרטיס.",
   },
   de: {
     home: "Start",
-    book: "Verfügbarkeit per WhatsApp",
+    book: "Verfügbarkeit und Preis",
     others: "Weitere Strecken",
-    priceNote: "Standard 63–75 € · Big Taxi 80–100 € · V-Class 90–130 €. Der genaue Preis hängt von Adresse, Personen und Gepäck ab.",
-    ask: "Der genaue Preis wird per WhatsApp bestätigt. Das ist eine lange Strecke, nicht der kurze Tarif ab Larnaca.",
+    confirm: "Verfügbarkeit und genauer Preis werden per WhatsApp bestätigt.",
     back: "Privater Transfer in beide Richtungen. Flugüberwachung und Kindersitze auf Anfrage. Bar oder Karte.",
   },
 };
@@ -121,9 +115,9 @@ export function TransferPageView({ page }: { page: TransferPage }) {
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight">{page.h1}</h1>
         <p className="mt-4 text-base leading-relaxed text-mist">
-          Private taxi from {page.from} to any hotel, villa or address in {page.to}. The drive is {page.distance} and takes {page.time}, depending on traffic. The driver monitors the flight and meets you at arrivals.
+          Private taxi from {page.from} to any hotel, villa or address in {page.to}. The driver monitors the flight and meets you at arrivals.
         </p>
-        <p className="mt-4 text-sm leading-relaxed text-cream">{page.prices ? t.priceNote : t.ask}</p>
+        <p className="mt-4 text-sm leading-relaxed text-cream">{t.confirm}</p>
         <p className="mt-3 text-sm leading-relaxed text-mist">{t.back}</p>
         <a
           href={wa}
