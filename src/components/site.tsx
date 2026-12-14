@@ -128,7 +128,7 @@ const ui = {
     faq: [
       {
         q: "How much does a private taxi from Larnaca Airport to Ayia Napa or Protaras cost?",
-        a: "With NapaProTransfer, pre-booked private transfers are €63–€75 for a Standard taxi, €80–€100 for a Big taxi, and €90–€130 for a Mercedes V-Class.",
+        a: "The exact price is confirmed on WhatsApp before you travel. It depends on the vehicle, the address, the number of passengers and the luggage. No payment is taken on this website.",
       },
       {
         q: "How can I book a transfer with NapaProTransfer?",
@@ -211,7 +211,7 @@ const ui = {
     faq: [
       {
         q: "Πόσο κοστίζει ιδιωτικό ταξί από το αεροδρόμιο Λάρνακας προς Αγία Νάπα ή Πρωταρά;",
-        a: "Με το NapaProTransfer, οι προκρατημένες ιδιωτικές μεταφορές είναι €63–€75 για Standard ταξί, €80–€100 για Big taxi και €90–€130 για Mercedes V-Class.",
+        a: "Η ακριβής τιμή επιβεβαιώνεται στο WhatsApp πριν το ταξίδι. Εξαρτάται από το όχημα, τη διεύθυνση, τα άτομα και τις αποσκευές. Δεν γίνεται πληρωμή σε αυτή τη σελίδα.",
       },
       {
         q: "Πώς κλείνω μεταφορά με το NapaProTransfer;",
@@ -293,7 +293,7 @@ const ui = {
     faq: [
       {
         q: "Ile kosztuje prywatna taksówka z lotniska Larnaka do Ayia Napa lub Protaras?",
-        a: "W NapaProTransfer wcześniejsze prywatne transfery kosztują 63–75 € za taksówkę Standard, 80–100 € za Big taxi i 90–130 € za Mercedes V-Class.",
+        a: "Dokładną cenę potwierdzamy na WhatsApp przed podróżą. Zależy od auta, adresu, liczby osób i bagażu. Na tej stronie nie pobieramy płatności.",
       },
       {
         q: "Jak zarezerwować transfer z NapaProTransfer?",
@@ -375,7 +375,7 @@ const ui = {
     faq: [
       {
         q: "Quel est le prix d'un taxi privé de l'aéroport de Larnaca vers Ayia Napa ou Protaras ?",
-        a: "Chez NapaProTransfer, les transferts privés réservés à l'avance sont de 63–75 € en taxi Standard, 80–100 € en Big taxi et 90–130 € en Mercedes V-Class.",
+        a: "Le prix exact est confirmé sur WhatsApp avant le trajet. Il dépend du véhicule, de l'adresse, des passagers et des bagages. Aucun paiement n'est pris sur ce site.",
       },
       {
         q: "Comment réserver un transfert avec NapaProTransfer ?",
@@ -457,7 +457,7 @@ const ui = {
     faq: [
       {
         q: "כמה עולה מונית פרטית משדה התעופה לרנקה לאיה נאפה או לפרוטארס?",
-        a: "ב-NapaProTransfer הסעות פרטיות בהזמנה מראש הן 63–75€ למונית סטנדרט, 80–100€ ל-Big taxi ו-90–130€ למרצדס V-Class.",
+        a: "המחיר המדויק מאושר ב-WhatsApp לפני הנסיעה. הוא תלוי ברכב, בכתובת, בנוסעים ובמזוודות. אין תשלום באתר הזה.",
       },
       {
         q: "איך מזמינים הסעה ב-NapaProTransfer?",
@@ -539,7 +539,7 @@ const ui = {
     faq: [
       {
         q: "Was kostet ein privates Taxi vom Flughafen Larnaca nach Ayia Napa oder Protaras?",
-        a: "Bei NapaProTransfer kosten vorgebuchte Privattransfers 63–75 € für ein Standard-Taxi, 80–100 € für ein Big Taxi und 90–130 € für eine Mercedes V-Class.",
+        a: "Der genaue Preis wird vor der Fahrt per WhatsApp bestätigt. Er hängt von Fahrzeug, Adresse, Personen und Gepäck ab. Auf dieser Seite wird nicht bezahlt.",
       },
       {
         q: "Wie buche ich einen Transfer bei NapaProTransfer?",

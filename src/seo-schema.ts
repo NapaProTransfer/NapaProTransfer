@@ -8,7 +8,6 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
       url: "https://napaprotransfer.com",
       telephone: "+35799963259",
       email: "costastaxiservice@gmail.com",
-      priceRange: "€63 - €130",
       currenciesAccepted: "EUR",
       paymentAccepted: "Cash, Credit Card",
       image: "https://napaprotransfer.com/fleet/seaside.jpg",
@@ -53,27 +52,24 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
             itemOffered: {
               "@type": "Service",
               name: "Standard Private Taxi Transfer",
-              description: "Reliable private transfer to/from Larnaca Airport, Ayia Napa, and Protaras.",
+              description: "Private transfer to and from Larnaca Airport, Ayia Napa and Protaras. The exact price is confirmed on WhatsApp.",
             },
-            priceSpecification: { "@type": "PriceSpecification", priceCurrency: "EUR", minPrice: "63", maxPrice: "75" },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
               name: "Big Taxi Transfer",
-              description: "Larger private taxi for more passengers and luggage.",
+              description: "Larger private taxi for more passengers and luggage. The exact price is confirmed on WhatsApp.",
             },
-            priceSpecification: { "@type": "PriceSpecification", priceCurrency: "EUR", minPrice: "80", maxPrice: "100" },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
               name: "Mercedes V-Class Minivan Transfer",
-              description: "Spacious luxury minivan transfer for families and groups.",
+              description: "Spacious minivan transfer for families and groups. The exact price is confirmed on WhatsApp.",
             },
-            priceSpecification: { "@type": "PriceSpecification", priceCurrency: "EUR", minPrice: "90", maxPrice: "130" },
           },
         ],
       },
@@ -87,7 +83,7 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
           name: "How much does a private taxi from Larnaca Airport to Ayia Napa or Protaras cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "With NapaProTransfer, pre-booked private transfers are €63–€75 for a Standard taxi, €80–€100 for a Big taxi, and €90–€130 for a Mercedes V-Class.",
+            text: "The exact price is confirmed on WhatsApp before you travel. It depends on the vehicle, the address, the number of passengers and the luggage. No payment is taken on this website.",
           },
         },
         {

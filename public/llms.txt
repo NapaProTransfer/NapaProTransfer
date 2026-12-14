@@ -4,10 +4,11 @@
 
 NapaProTransfer provides reliable, pre-booked private taxi transfers, airport pickups/drop-offs, and long-distance intercity journeys across Cyprus, specializing in the Famagusta District (Ayia Napa and Protaras).
 
-## Core Services & Starting Rates
-- **Standard Private Taxi Transfer**: €63–€75
-- **Big Taxi Transfer**: €80–€100
-- **Mercedes V-Class Transfer (Groups/Families)**: €90–€130
+## Core Services
+- Standard private taxi
+- Big taxi
+- Mercedes V-Class for families and groups
+- The exact price is confirmed on WhatsApp. No prices are published on the website and no payment is taken online.
 
 ## Primary Routes & Coverage
 - https://napaprotransfer.com/taxi-ayia-napa — Taxi Ayia Napa, private transfers and airport pickups
