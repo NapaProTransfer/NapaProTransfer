@@ -16,7 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { GOOGLE_REVIEW, PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
-import { transferPages } from "@/transfer-pages";
+import { localPages, transferPages } from "@/transfer-pages";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 
 const LANG_KEY = "npt-lang";
@@ -32,6 +32,14 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "de", label: "Deutsch" },
 ];
 
+const localHeading: Record<Lang, string> = {
+  en: "Taxi Ayia Napa and Protaras",
+  el: "Ταξί Αγία Νάπα και Πρωταράς",
+  pl: "Taxi Ayia Napa i Protaras",
+  fr: "Taxi Ayia Napa et Protaras",
+  he: "מונית איה נאפה ופרוטארס",
+  de: "Taxi Ayia Napa und Protaras",
+};
 const routeHeading: Record<Lang, string> = {
   en: "Airport routes",
   el: "Διαδρομές αεροδρομίου",
@@ -898,7 +906,17 @@ export function Site() {
 
         <section id="routes" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-4 py-14">
-            <h2 className="text-center text-3xl font-semibold">{routeHeading[lang]}</h2>
+            <h2 className="text-center text-3xl font-semibold">{localHeading[lang]}</h2>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {localPages.map((item) => (
+                <li key={item.slug}>
+                  <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
+                    <span className="block text-base font-semibold">{item.h1}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h2 className="mt-12 text-center text-3xl font-semibold">{routeHeading[lang]}</h2>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {transferPages.map((item) => (
                 <li key={item.slug}>

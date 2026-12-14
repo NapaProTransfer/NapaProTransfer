@@ -12,6 +12,8 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
       currenciesAccepted: "EUR",
       paymentAccepted: "Cash, Credit Card",
       image: "https://napaprotransfer.com/fleet/seaside.jpg",
+      sameAs: ["https://g.page/r/CSYUf1-xEIGiEBE/review"],
+      hasMap: "https://www.google.com/maps?cid=11709658860137419814",
       description:
         "Private taxi and pre-booked 24/7 airport transfer service in Ayia Napa and Protaras, Cyprus. Transfers to and from Larnaca Airport (LCA) and Paphos Airport (PFO) with Standard, Big taxi, and Mercedes V-Class options.",
       areaServed: [
