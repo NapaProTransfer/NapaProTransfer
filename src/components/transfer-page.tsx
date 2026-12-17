@@ -1,19 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Check, MessageCircle, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
-import { priceCopy, transferPages, localPages, allPages, routeContent, transferUrl, type TransferPage } from "@/transfer-pages";
+import { priceCopy, transferPages, allPages, routeContent, type TransferPage } from "@/transfer-pages";
+import { localizedContent, localizedPath, type Lang } from "@/localized-pages";
 import { SiteFooter, SiteHeader, StickyContact, routeLabel } from "@/components/site-chrome";
 
-type Lang = "en" | "el" | "pl" | "fr" | "he" | "de";
-const LANG_KEY = "npt-lang";
-const LANGS: { id: Lang; label: string }[] = [
-  { id: "en", label: "English" },
-  { id: "el", label: "Ελληνικά" },
-  { id: "pl", label: "Polski" },
-  { id: "fr", label: "Français" },
-  { id: "he", label: "עברית" },
-  { id: "de", label: "Deutsch" },
-];
 
 const ui: Record<
   Lang,
@@ -147,10 +138,6 @@ const ui: Record<
   },
 };
 
-function isLang(value: string | null): value is Lang {
-  return LANGS.some((item) => item.id === value);
-}
-
 const pagePhoto: Record<string, string> = {
   "larnaca-airport-to-ayia-napa": "/fleet/seaside.jpg",
   "larnaca-airport-to-protaras": "/fleet/hotel-sedan.jpg",
@@ -165,14 +152,23 @@ const localPriceSlugs: Record<string, string[]> = {
   "taxi-protaras": ["larnaca-airport-to-protaras", "paphos-airport-to-protaras"],
 };
 
-export function TransferPageView({ page }: { page: TransferPage }) {
-  const [lang, setLang] = useState<Lang>("en");
+export function TransferPageView({ page, lang = "en" }: { page: TransferPage; lang?: Lang }) {
   const t = ui[lang];
-  const url = transferUrl(page.slug);
-  const content = routeContent[page.slug];
+  const url = `https://napaprotransfer.com${localizedPath(lang, page.slug)}`;
+  const homePath = localizedPath(lang, null);
+  const loc = lang === "en" ? null : localizedContent(lang, page.slug);
+  const enContent = routeContent[page.slug];
+  const content = loc
+    ? { duration: loc.duration, journeyTitle: loc.journeyTitle, journey: loc.journey, areasTitle: loc.areasTitle, areas: loc.areas, faqs: loc.faqs }
+    : enContent;
+  const h1 = loc ? loc.h1 : routeLabel(page.slug, lang, page.h1);
+  const extra = loc ? loc.extra : page.extra;
+  const returnTitle = loc ? loc.returnTitle : page.returnTitle;
+  const returnBody = loc ? loc.returnBody : page.returnBody;
+  // WhatsApp prefilled message stays in English on every language version (owner request).
   const message = page.prices
-    ? `Hello, I need a taxi from ${page.from} to ${page.to} (from €${page.prices.taxi}).\nDate/time: \nPassengers: \nFlight: `
-    : `Hello, I need a taxi in ${page.from}.\nPickup: \nDestination: \nDate/time: \nPassengers: `;
+      ? `Hello, I need a taxi from ${page.from} to ${page.to} (from €${page.prices.taxi}).\nDate/time: \nPassengers: \nFlight: `
+      : `Hello, I need a taxi in ${page.from}.\nPickup: \nDestination: \nDate/time: \nPassengers: `;
   const wa = `${WA_BASE}?text=${encodeURIComponent(message)}`;
   const relatedSlugs: Record<string, string[]> = {
     "larnaca-airport-to-ayia-napa": ["larnaca-airport-to-protaras", "paphos-airport-to-ayia-napa", "taxi-ayia-napa"],
@@ -187,18 +183,12 @@ export function TransferPageView({ page }: { page: TransferPage }) {
     .filter((item): item is TransferPage => Boolean(item));
 
   useEffect(() => {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (isLang(saved)) setLang(saved);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
   }, [lang]);
 
   function chooseLang(next: Lang) {
-    setLang(next);
-    localStorage.setItem(LANG_KEY, next);
+    window.location.assign(localizedPath(next, page.slug));
   }
 
   return (
@@ -206,12 +196,12 @@ export function TransferPageView({ page }: { page: TransferPage }) {
       <SiteHeader lang={lang} onLang={chooseLang} />
       <main className="mx-auto max-w-3xl px-4 py-8">
         <p className="text-sm text-mist">
-          <a href="/" className="text-gold">
+          <a href={homePath} className="text-gold">
             {t.home}
           </a>
-          <span> / {routeLabel(page.slug, lang, page.h1)}</span>
+          <span> / {h1}</span>
         </p>
-        <h1 className="mt-4 text-4xl font-semibold leading-tight">{routeLabel(page.slug, lang, page.h1)}</h1>
+        <h1 className="mt-4 text-4xl font-semibold leading-tight">{h1}</h1>
         {page.distance && content ? (
           <p className="mt-3 text-base text-mist">
             {page.distance} · {content.duration}
@@ -238,7 +228,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
         <figure className="mt-6 overflow-hidden rounded-3xl border border-line">
           <img
             src={pagePhoto[page.slug] ?? "/fleet/seaside.jpg"}
-            alt={`${routeLabel(page.slug, lang, page.h1)} — Mercedes taxi`}
+            alt={`${h1} — Mercedes taxi`}
             className="aspect-[16/9] w-full object-cover"
             loading="eager"
             decoding="async"
@@ -271,7 +261,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
                 .filter((item) => (localPriceSlugs[page.slug] ?? []).includes(item.slug) && item.prices)
                 .map((item) => (
                   <li key={item.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-3 last:border-b-0 last:pb-0">
-                    <a href={`/${item.slug}`} className="font-semibold hover:text-gold">
+                    <a href={localizedPath(lang, item.slug)} className="font-semibold hover:text-gold">
                       {routeLabel(item.slug, lang, item.h1)}
                     </a>
                     <span className="text-sm text-mist">
@@ -286,16 +276,16 @@ export function TransferPageView({ page }: { page: TransferPage }) {
             </ul>
             <p className="mt-3 text-sm leading-relaxed text-mist">{priceCopy[lang].note}</p>
             <p className="mt-2 text-sm">
-              <a href="/#prices" className="font-medium text-gold">
+              <a href={`${homePath}#prices`} className="font-medium text-gold">
                 {priceCopy[lang].title}
               </a>
             </p>
           </div>
         )}
-        <p className="mt-6 text-base leading-relaxed text-mist">{lang === "el" ? page.extraEl : page.extra}</p>
+        <p className="mt-6 text-base leading-relaxed text-mist">{extra}</p>
         {page.distance ? (
           <p className="mt-4 text-sm leading-relaxed text-cream">
-            {page.from} — {page.to}. {t.about} {page.distance}.
+            {h1}. {t.about} {page.distance}.
           </p>
         ) : null}
         <p className="mt-4 text-sm leading-relaxed text-cream">{t.confirm}</p>
@@ -308,7 +298,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
                 {para}
               </p>
             ))}
-            <h2 className="mt-10 text-2xl font-semibold">{lang === "en" ? content.areasTitle : t.areas}</h2>
+            <h2 className="mt-10 text-2xl font-semibold">{content.areasTitle}</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {content.areas.map((area) => (
                 <li key={area} className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-mist">
@@ -337,14 +327,14 @@ export function TransferPageView({ page }: { page: TransferPage }) {
           ))}
         </ol>
         <p className="mt-3 text-sm">
-          <a href="/#fare" className="font-medium text-gold">
+          <a href={`${homePath}#fare`} className="font-medium text-gold">
             {t.form}
           </a>
         </p>
-        {page.returnTitle ? (
+        {returnTitle ? (
           <>
-            <h2 className="mt-10 text-2xl font-semibold">{lang === "en" ? page.returnTitle : t.returnTitle}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-mist">{lang === "en" ? page.returnBody : t.returnBody}</p>
+            <h2 className="mt-10 text-2xl font-semibold">{returnTitle}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-mist">{returnBody}</p>
           </>
         ) : null}
         <a
@@ -378,7 +368,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
         <ul className="mt-4 grid gap-3">
           {related.map((item) => (
             <li key={item.slug}>
-              <a href={`/${item.slug}`} className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium hover:text-gold">
+              <a href={localizedPath(lang, item.slug)} className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium hover:text-gold">
                 {routeLabel(item.slug, lang, item.h1)}
                 {item.prices ? (
                   <span className="mt-1 block text-sm font-normal text-mist">
@@ -390,7 +380,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
             </li>
           ))}
           <li>
-            <a href="/#prices" className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium hover:text-gold">
+            <a href={`${homePath}#prices`} className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium hover:text-gold">
               {priceCopy[lang].title}
             </a>
           </li>
@@ -406,35 +396,36 @@ export function TransferPageView({ page }: { page: TransferPage }) {
             "@graph": [
               {
                 "@type": "Service",
-                name: page.h1 + " private taxi",
+                inLanguage: lang,
+                name: loc ? loc.serviceName : page.h1 + " private taxi",
                 serviceType: "Airport transfer",
                 url,
                 provider: { "@id": "https://napaprotransfer.com/#business" },
                 areaServed: page.to,
-                description: page.description,
+                description: loc ? loc.description : page.description,
                 ...(page.prices
                   ? {
                       offers: [
                         {
                           "@type": "Offer",
-                          name: page.h1 + " — Taxi",
+                          name: loc ? loc.offerTaxiName : page.h1 + " — Taxi",
                           priceCurrency: "EUR",
                           priceSpecification: {
                             "@type": "PriceSpecification",
                             priceCurrency: "EUR",
                             minPrice: page.prices.taxi,
-                            description: "Starting price (from). Exact fixed price confirmed on WhatsApp before travel.",
+                            description: loc ? loc.priceNote : "Starting price (from). Exact fixed price confirmed on WhatsApp before travel.",
                           },
                         },
                         {
                           "@type": "Offer",
-                          name: page.h1 + " — Big taxi",
+                          name: loc ? loc.offerBigName : page.h1 + " — Big taxi",
                           priceCurrency: "EUR",
                           priceSpecification: {
                             "@type": "PriceSpecification",
                             priceCurrency: "EUR",
                             minPrice: page.prices.bigTaxi,
-                            description: "Starting price (from). Exact fixed price confirmed on WhatsApp before travel.",
+                            description: loc ? loc.priceNote : "Starting price (from). Exact fixed price confirmed on WhatsApp before travel.",
                           },
                         },
                       ],
@@ -445,6 +436,7 @@ export function TransferPageView({ page }: { page: TransferPage }) {
                 ? [
                     {
                       "@type": "FAQPage",
+                      inLanguage: lang,
                       "@id": url + "#faq",
                       mainEntity: content.faqs.map((faq) => ({
                         "@type": "Question",
@@ -457,8 +449,8 @@ export function TransferPageView({ page }: { page: TransferPage }) {
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: "https://napaprotransfer.com/" },
-                  { "@type": "ListItem", position: 2, name: page.h1, item: url },
+                  { "@type": "ListItem", position: 1, name: loc ? loc.homeLabel : "Home", item: `https://napaprotransfer.com${homePath}` },
+                  { "@type": "ListItem", position: 2, name: h1, item: url },
                 ],
               },
             ],

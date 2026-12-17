@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useLocation } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SEO_SCHEMA_JSON } from "@/seo-schema";
@@ -35,8 +35,12 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
   }),
-  component: () => (
-    <html lang="en" className="antialiased" suppressHydrationWarning>
+  component: function RootComponent() {
+    const { pathname } = useLocation();
+    const seg = pathname.split("/")[1];
+    const lang = ["el", "pl", "fr", "he", "de"].includes(seg) ? seg : "en";
+    return (
+    <html lang={lang} dir={lang === "he" ? "rtl" : "ltr"} className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SEO_SCHEMA_JSON }} />
@@ -56,5 +60,6 @@ export const Route = createRootRoute({
         <Scripts />
       </body>
     </html>
-  ),
+    );
+  },
 });

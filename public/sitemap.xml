@@ -1,43 +1,547 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://napaprotransfer.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://napaprotransfer.com/taxi-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el/taxi-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl/taxi-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr/taxi-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he/taxi-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de/taxi-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-ayia-napa"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://napaprotransfer.com/taxi-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el/taxi-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl/taxi-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr/taxi-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he/taxi-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de/taxi-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/taxi-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/taxi-protaras"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://napaprotransfer.com/larnaca-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-ayia-napa"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://napaprotransfer.com/larnaca-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el/larnaca-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl/larnaca-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr/larnaca-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he/larnaca-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de/larnaca-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/larnaca-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/larnaca-airport-to-protaras"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://napaprotransfer.com/paphos-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el/paphos-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he/paphos-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de/paphos-airport-to-ayia-napa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-ayia-napa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-ayia-napa"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://napaprotransfer.com/paphos-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/el/paphos-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/pl/paphos-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/fr/paphos-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/he/paphos-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://napaprotransfer.com/de/paphos-airport-to-protaras</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://napaprotransfer.com/el/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://napaprotransfer.com/pl/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://napaprotransfer.com/fr/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://napaprotransfer.com/he/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://napaprotransfer.com/de/paphos-airport-to-protaras"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://napaprotransfer.com/paphos-airport-to-protaras"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -16,6 +16,8 @@ import { Route as PaphosAirportToAyiaNapaRouteImport } from './routes/paphos-air
 import { Route as PaphosAirportToProtarasRouteImport } from './routes/paphos-airport-to-protaras'
 import { Route as TaxiAyiaNapaRouteImport } from './routes/taxi-ayia-napa'
 import { Route as TaxiProtarasRouteImport } from './routes/taxi-protaras'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangSlugRouteImport } from './routes/$lang.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +56,16 @@ const TaxiProtarasRoute = TaxiProtarasRouteImport.update({
   path: '/taxi-protaras',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/$lang/',
+  path: '/$lang/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangSlugRoute = LangSlugRouteImport.update({
+  id: '/$lang/$slug',
+  path: '/$lang/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -63,6 +75,8 @@ export interface FileRoutesByFullPath {
   '/paphos-airport-to-protaras': typeof PaphosAirportToProtarasRoute
   '/taxi-ayia-napa': typeof TaxiAyiaNapaRoute
   '/taxi-protaras': typeof TaxiProtarasRoute
+  '/$lang/$slug': typeof LangSlugRoute
+  '/$lang/': typeof LangIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -72,6 +86,8 @@ export interface FileRoutesByTo {
   '/paphos-airport-to-protaras': typeof PaphosAirportToProtarasRoute
   '/taxi-ayia-napa': typeof TaxiAyiaNapaRoute
   '/taxi-protaras': typeof TaxiProtarasRoute
+  '/$lang/$slug': typeof LangSlugRoute
+  '/$lang': typeof LangIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -82,6 +98,8 @@ export interface FileRoutesById {
   '/paphos-airport-to-protaras': typeof PaphosAirportToProtarasRoute
   '/taxi-ayia-napa': typeof TaxiAyiaNapaRoute
   '/taxi-protaras': typeof TaxiProtarasRoute
+  '/$lang/$slug': typeof LangSlugRoute
+  '/$lang/': typeof LangIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -93,6 +111,8 @@ export interface FileRouteTypes {
     | '/paphos-airport-to-protaras'
     | '/taxi-ayia-napa'
     | '/taxi-protaras'
+    | '/$lang/$slug'
+    | '/$lang/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -102,6 +122,8 @@ export interface FileRouteTypes {
     | '/paphos-airport-to-protaras'
     | '/taxi-ayia-napa'
     | '/taxi-protaras'
+    | '/$lang/$slug'
+    | '/$lang'
   id:
     | '__root__'
     | '/'
@@ -111,6 +133,8 @@ export interface FileRouteTypes {
     | '/paphos-airport-to-protaras'
     | '/taxi-ayia-napa'
     | '/taxi-protaras'
+    | '/$lang/$slug'
+    | '/$lang/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -121,6 +145,8 @@ export interface RootRouteChildren {
   PaphosAirportToProtarasRoute: typeof PaphosAirportToProtarasRoute
   TaxiAyiaNapaRoute: typeof TaxiAyiaNapaRoute
   TaxiProtarasRoute: typeof TaxiProtarasRoute
+  LangSlugRoute: typeof LangSlugRoute
+  LangIndexRoute: typeof LangIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +200,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TaxiProtarasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/$lang'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/$slug': {
+      id: '/$lang/$slug'
+      path: '/$lang/$slug'
+      fullPath: '/$lang/$slug'
+      preLoaderRoute: typeof LangSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -185,6 +225,8 @@ const rootRouteChildren: RootRouteChildren = {
   PaphosAirportToProtarasRoute: PaphosAirportToProtarasRoute,
   TaxiAyiaNapaRoute: TaxiAyiaNapaRoute,
   TaxiProtarasRoute: TaxiProtarasRoute,
+  LangSlugRoute: LangSlugRoute,
+  LangIndexRoute: LangIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

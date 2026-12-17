@@ -18,6 +18,7 @@ import {
 import { GOOGLE_REVIEW, WA_BASE } from "@/content";
 import { localPages, priceCopy, routeContent, transferPages } from "@/transfer-pages";
 import { SiteFooter, SiteHeader, StickyContact, routeLabel } from "@/components/site-chrome";
+import { localizedPath, type Lang as SiteLang } from "@/localized-pages";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 
 const LANG_KEY = "npt-lang";
@@ -702,12 +703,8 @@ function openWhatsApp(text: string) {
   if (!opened) window.location.assign(url);
 }
 
-function isLang(value: string | null): value is Lang {
-  return LANGS.some((item) => item.id === value);
-}
-
-export function Site() {
-  const [lang, setLang] = useState<Lang>("en");
+export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [pickup, setPickup] = useState("");
   const [dest, setDest] = useState("");
   const [name, setName] = useState("");
@@ -726,10 +723,6 @@ export function Site() {
   const [mapSrc, setMapSrc] = useState("");
   const t = ui[lang];
 
-  useEffect(() => {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (isLang(saved)) setLang(saved);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -748,9 +741,7 @@ export function Site() {
   useEffect(() => {
     document.documentElement.lang = lang === "he" ? "he" : lang;
     document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
-    document.title = t.metaTitle;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", t.metaDesc);
-  }, [lang, t.metaTitle, t.metaDesc]);
+  }, [lang]);
 
   useEffect(() => {
     const from = pickup.trim();
@@ -769,8 +760,8 @@ export function Site() {
   }, [pickup, dest, lang]);
 
   function chooseLang(next: Lang) {
-    setLang(next);
     localStorage.setItem(LANG_KEY, next);
+    window.location.assign(localizedPath(next, null));
   }
 
   function bump(kind: "pax" | "bags" | "seats", dir: -1 | 1) {
@@ -1031,7 +1022,7 @@ export function Site() {
                     .map((item) => (
                       <tr key={item.slug} className="border-b border-line last:border-b-0">
                         <th scope="row" className="px-5 py-4 font-semibold">
-                          <a href={`/${item.slug}`} className="hover:text-gold">
+                          <a href={localizedPath(lang, item.slug)} className="hover:text-gold">
                             {routeLabel(item.slug, lang, item.h1)}
                           </a>
                           <span className="mt-0.5 block text-xs font-normal text-mist">{item.distance}</span>
@@ -1057,7 +1048,7 @@ export function Site() {
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {localPages.map((item) => (
                 <li key={item.slug}>
-                  <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
+                  <a href={localizedPath(lang, item.slug)} className="block rounded-3xl border border-line bg-panel px-5 py-5">
                     <span className="block text-base font-semibold">{routeLabel(item.slug, lang, item.h1)}</span>
                     <span className="mt-1 block text-sm text-mist">
                       {item.slug === "taxi-ayia-napa"
@@ -1072,7 +1063,7 @@ export function Site() {
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {transferPages.map((item) => (
                 <li key={item.slug}>
-                  <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
+                  <a href={localizedPath(lang, item.slug)} className="block rounded-3xl border border-line bg-panel px-5 py-5">
                     <span className="block text-base font-semibold">{routeLabel(item.slug, lang, item.h1)}</span>
                     <span className="mt-1 block text-sm text-mist">
                       {item.distance}

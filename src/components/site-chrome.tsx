@@ -1,6 +1,7 @@
 import { Car, MessageCircle, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
 import { allPages, priceCopy } from "@/transfer-pages";
+import { localizedPath } from "@/localized-pages";
 
 export type SiteLang = "en" | "el" | "pl" | "fr" | "he" | "de";
 
@@ -171,7 +172,7 @@ export function SiteHeader({
   home?: boolean;
 }) {
   const t = chrome[lang];
-  const prefix = home ? "" : "/";
+  const prefix = home ? "" : localizedPath(lang, null);
   const nav = [
     { href: `${prefix}#prices`, label: priceCopy[lang].prices },
     { href: `${prefix}#routes`, label: t.routes },
@@ -183,7 +184,7 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
-        <a href={home ? "#top" : "/"} className="flex min-w-0 items-center gap-3">
+        <a href={home ? "#top" : localizedPath(lang, null)} className="flex min-w-0 items-center gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gold text-ink">
             <Car className="size-5" aria-hidden="true" />
           </span>
@@ -227,7 +228,7 @@ export function SiteHeader({
 
 export function SiteFooter({ lang, home = false }: { lang: SiteLang; home?: boolean }) {
   const t = chrome[lang];
-  const prefix = home ? "" : "/";
+  const prefix = home ? "" : localizedPath(lang, null);
   return (
     <footer id="contact" className="scroll-mt-24 border-t border-line px-4 pb-28 pt-10 md:pb-10">
       <div className="mx-auto grid max-w-5xl gap-8 text-left sm:grid-cols-3">
@@ -243,7 +244,7 @@ export function SiteFooter({ lang, home = false }: { lang: SiteLang; home?: bool
           <ul className="mt-3 space-y-2 text-sm">
             {allPages.map((page) => (
               <li key={page.slug}>
-                <a href={`/${page.slug}`} className="text-mist hover:text-cream">
+                <a href={localizedPath(lang, page.slug)} className="text-mist hover:text-cream">
                   {routeLabel(page.slug, lang, page.h1)}
                 </a>
               </li>
