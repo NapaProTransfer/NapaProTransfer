@@ -15,8 +15,9 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { GOOGLE_REVIEW, PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
-import { localPages, transferPages } from "@/transfer-pages";
+import { GOOGLE_REVIEW, WA_BASE } from "@/content";
+import { localPages, priceCopy, transferPages } from "@/transfer-pages";
+import { SiteFooter, SiteHeader, StickyContact, routeLabel } from "@/components/site-chrome";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 
 const LANG_KEY = "npt-lang";
@@ -59,6 +60,69 @@ const photos = [
   "/fleet/child-seat.jpg",
 ];
 
+const photoAlts: Record<Lang, string[]> = {
+  en: [
+    "White Mercedes E-Class taxi parked by the sea in Ayia Napa",
+    "White Mercedes E-Class taxi waiting at a hotel entrance at dusk",
+    "Mercedes taxis lined up at a hotel entrance in Ayia Napa",
+    "White and black Mercedes V-Class taxis at night",
+    "Two white Mercedes taxis parked above the sea",
+    "Black Mercedes V-Class taxi under a hotel canopy",
+    "Luggage space in the boot of a Mercedes transfer van",
+    "Child seat fitted in the back of a Mercedes taxi",
+  ],
+  el: [
+    "Λευκό Mercedes E-Class ταξί δίπλα στη θάλασσα στην Αγία Νάπα",
+    "Λευκό Mercedes E-Class ταξί σε είσοδο ξενοδοχείου το σούρουπο",
+    "Mercedes ταξί σε σειρά στην είσοδο ξενοδοχείου",
+    "Λευκό και μαύρο Mercedes V-Class τη νύχτα",
+    "Δύο λευκά Mercedes ταξί πάνω από τη θάλασσα",
+    "Μαύρο Mercedes V-Class κάτω από στέγαστρο ξενοδοχείου",
+    "Χώρος αποσκευών σε Mercedes van μεταφοράς",
+    "Παιδικό κάθισμα στο πίσω κάθισμα Mercedes ταξί",
+  ],
+  pl: [
+    "Biała taksówka Mercedes E-Class nad morzem w Ayia Napa",
+    "Biała taksówka Mercedes E-Class przy hotelu o zmierzchu",
+    "Taksówki Mercedes przed wejściem do hotelu w Ayia Napa",
+    "Biały i czarny Mercedes V-Class nocą",
+    "Dwie białe taksówki Mercedes nad morzem",
+    "Czarny Mercedes V-Class pod zadaszeniem hotelu",
+    "Miejsce na bagaż w Mercedesie do transferów",
+    "Fotelik dziecięcy w taksówce Mercedes",
+  ],
+  fr: [
+    "Taxi Mercedes E-Class blanc au bord de la mer à Ayia Napa",
+    "Taxi Mercedes E-Class blanc devant un hôtel au crépuscule",
+    "Taxis Mercedes alignés devant un hôtel à Ayia Napa",
+    "Mercedes V-Class blanc et noir la nuit",
+    "Deux taxis Mercedes blancs au-dessus de la mer",
+    "Mercedes V-Class noir sous l'auvent d'un hôtel",
+    "Espace bagages dans un van Mercedes de transfert",
+    "Siège enfant installé dans un taxi Mercedes",
+  ],
+  he: [
+    "מונית מרצדס E-Class לבנה ליד הים באיה נאפה",
+    "מונית מרצדס E-Class לבנה בכניסה למלון בשקיעה",
+    "מוניות מרצדס בכניסה למלון באיה נאפה",
+    "מרצדס V-Class לבן ושחור בלילה",
+    "שתי מוניות מרצדס לבנות מעל הים",
+    "מרצדס V-Class שחור מתחת לגגון מלון",
+    "מקום למזוודות בוואן מרצדס להסעות",
+    "מושב בטיחות לילד במונית מרצדס",
+  ],
+  de: [
+    "Weißes Mercedes E-Class Taxi am Meer in Ayia Napa",
+    "Weißes Mercedes E-Class Taxi abends vor einem Hotel",
+    "Mercedes-Taxis vor einem Hoteleingang in Ayia Napa",
+    "Weißer und schwarzer Mercedes V-Class bei Nacht",
+    "Zwei weiße Mercedes-Taxis über dem Meer",
+    "Schwarzer Mercedes V-Class unter einem Hoteldach",
+    "Gepäckraum in einem Mercedes-Transfervan",
+    "Kindersitz in einem Mercedes-Taxi",
+  ],
+};
+
 const whyIcons = [ShieldCheck, Sparkles, Car, Gem, Plane] as const;
 
 const spots: Record<Lang, string[]> = {
@@ -92,7 +156,8 @@ const ui = {
     vehicle: "Vehicle",
     pax: "Passengers",
     bags: "Luggage",
-    flight: "Check flight",
+    flight: "Flight number (optional)",
+    returnTrip: "Add a return trip",
     flightPh: "Flight number, if you have one",
     seats: "Baby seats",
     priceAsk: "The fixed price is confirmed on WhatsApp.",
@@ -113,6 +178,13 @@ const ui = {
     vehicles: { standard: "Standard taxi", comfort: "Comfort", big: "Big taxi", minivan: "Minivan" },
     whyTitle: "Why us",
     why: ["Reliable company", "New vehicles", "Mercedes fleet", "Premium transfer", "Flight monitoring"],
+    whyBody: [
+      "Pre-booked transfers, confirmed before you travel.",
+      "Clean, late-model cars, ready for airport runs.",
+      "E-Class sedans and V-Class vans for groups.",
+      "Private car, meet & greet, no shared shuttle.",
+      "We track your flight and adjust the pickup.",
+    ],
     galleryKicker: "Gallery",
     galleryTitle: "Photos",
     photo: "Fleet photo",
@@ -120,7 +192,7 @@ const ui = {
     videoLead: "Mercedes taxis, luggage space and child seats.",
     legalKicker: "Official taxi",
     legalTitle: "Travel safe, travel legal",
-    legalBody: "We are a licensed taxi. Look for the taxi sign on the roof and the yellow plates.",
+    legalBody: "Licensed taxi service. Look for the taxi sign on the roof and the yellow plates.",
     rateTitle: "Rate NapaPro Transfers on Google",
     rateBody: "Your feedback helps other travellers find a reliable transfer in Cyprus.",
     rateCta: "Leave a 5-star review",
@@ -128,19 +200,19 @@ const ui = {
     faq: [
       {
         q: "How much does a private taxi from Larnaca Airport to Ayia Napa or Protaras cost?",
-        a: "The exact price is confirmed on WhatsApp before you travel. It depends on the vehicle, the address, the number of passengers and the luggage. No payment is taken on this website.",
+        a: "Larnaca Airport to Ayia Napa: taxi from €65, big taxi from €80. Larnaca Airport to Protaras: taxi from €75, big taxi from €90. The exact fixed price is confirmed on WhatsApp before you travel, depending on the address, passengers and luggage. No payment is taken on this website.",
       },
       {
-        q: "How can I book a transfer with NapaProTransfer?",
-        a: "You can book directly via WhatsApp or phone at +357 99963259, or via email at costastaxiservice@gmail.com. Pre-booked transfers operate 24/7.",
+        q: "How can I book a transfer with NapaPro Transfers?",
+        a: "You can book directly via WhatsApp or phone at +357 99 963259, or via email at costastaxiservice@gmail.com. Pre-booked transfers operate 24/7.",
       },
       {
         q: "What payment methods are accepted?",
-        a: "NapaProTransfer accepts both cash and card payments.",
+        a: "NapaPro Transfers accepts both cash and card payments.",
       },
       {
         q: "Do you offer transfers to Paphos Airport and long-distance destinations in Cyprus?",
-        a: "Yes, NapaProTransfer specializes in pre-booked private transfers between Ayia Napa, Protaras, Larnaca Airport (LCA), Paphos Airport (PFO), and long-distance intercity routes across Cyprus.",
+        a: "Yes, NapaPro Transfers specializes in pre-booked private transfers between Ayia Napa, Protaras, Larnaca Airport (LCA), Paphos Airport (PFO), and long-distance intercity routes across Cyprus.",
       },
     ],
     footName: "NapaPro Transfers",
@@ -175,7 +247,8 @@ const ui = {
     vehicle: "Όχημα",
     pax: "Άτομα",
     bags: "Αποσκευές",
-    flight: "Έλεγχος πτήσης",
+    flight: "Αριθμός πτήσης (προαιρετικό)",
+    returnTrip: "Προσθήκη επιστροφής",
     flightPh: "Αριθμός πτήσης, αν έχεις",
     seats: "Παιδικά καθίσματα",
     priceAsk: "Η σταθερή τιμή επιβεβαιώνεται στο WhatsApp.",
@@ -196,6 +269,13 @@ const ui = {
     vehicles: { standard: "Standard taxi", comfort: "Comfort", big: "Big taxi", minivan: "Minivan" },
     whyTitle: "Γιατί εμείς",
     why: ["Αξιόπιστη εταιρεία", "Καινούργια οχήματα", "Στόλος Mercedes", "Premium μεταφορά", "Παρακολούθηση πτήσης"],
+    whyBody: [
+      "Προκρατημένες μεταφορές, επιβεβαιωμένες πριν ταξιδέψετε.",
+      "Καθαρά, καινούργια αυτοκίνητα για το αεροδρόμιο.",
+      "E-Class και V-Class για παρέες και οικογένειες.",
+      "Ιδιωτικό αυτοκίνητο και παραλαβή στις αφίξεις.",
+      "Παρακολουθούμε την πτήση και προσαρμόζουμε την παραλαβή.",
+    ],
     galleryKicker: "Γκαλερί",
     galleryTitle: "Φωτογραφίες",
     photo: "Φωτογραφία στόλου",
@@ -203,7 +283,7 @@ const ui = {
     videoLead: "Mercedes, χώρος αποσκευών και παιδικά καθίσματα.",
     legalKicker: "Επίσημο ταξί",
     legalTitle: "Ταξιδέψτε με ασφάλεια, νόμιμα",
-    legalBody: "Είμαστε αδειοδοτημένο ταξί. Ψάξτε το σήμα TAXI στην οροφή και τις κίτρινες πινακίδες.",
+    legalBody: "Αδειοδοτημένη υπηρεσία ταξί. Ψάξτε το σήμα TAXI στην οροφή και τις κίτρινες πινακίδες.",
     rateTitle: "Βαθμολόγησε το NapaPro στο Google",
     rateBody: "Η γνώμη σου βοηθάει άλλους να βρουν αξιόπιστη μεταφορά στην Κύπρο.",
     rateCta: "Κριτική 5 αστέρων",
@@ -211,15 +291,15 @@ const ui = {
     faq: [
       {
         q: "Πόσο κοστίζει ιδιωτικό ταξί από το αεροδρόμιο Λάρνακας προς Αγία Νάπα ή Πρωταρά;",
-        a: "Η ακριβής τιμή επιβεβαιώνεται στο WhatsApp πριν το ταξίδι. Εξαρτάται από το όχημα, τη διεύθυνση, τα άτομα και τις αποσκευές. Δεν γίνεται πληρωμή σε αυτή τη σελίδα.",
+        a: "Αεροδρόμιο Λάρνακας προς Αγία Νάπα: ταξί από €65, μεγάλο ταξί από €80. Αεροδρόμιο Λάρνακας προς Πρωταρά: ταξί από €75, μεγάλο ταξί από €90. Η ακριβής σταθερή τιμή επιβεβαιώνεται στο WhatsApp πριν το ταξίδι, ανάλογα με διεύθυνση, άτομα και αποσκευές. Δεν γίνεται πληρωμή σε αυτή τη σελίδα.",
       },
       {
-        q: "Πώς κλείνω μεταφορά με το NapaProTransfer;",
-        a: "Απευθείας μέσω WhatsApp ή τηλεφώνου στο +357 99963259, ή με email στο costastaxiservice@gmail.com. Οι προκρατημένες μεταφορές λειτουργούν 24/7.",
+        q: "Πώς κλείνω μεταφορά με το NapaPro Transfers;",
+        a: "Απευθείας μέσω WhatsApp ή τηλεφώνου στο +357 99 963259, ή με email στο costastaxiservice@gmail.com. Οι προκρατημένες μεταφορές λειτουργούν 24/7.",
       },
       {
         q: "Ποιοι τρόποι πληρωμής γίνονται δεκτοί;",
-        a: "Το NapaProTransfer δέχεται μετρητά και κάρτα.",
+        a: "Το NapaPro Transfers δέχεται μετρητά και κάρτα.",
       },
       {
         q: "Κάνετε μεταφορές προς το αεροδρόμιο Πάφου και μεγάλες αποστάσεις στην Κύπρο;",
@@ -257,7 +337,8 @@ const ui = {
     vehicle: "Pojazd",
     pax: "Pasażerowie",
     bags: "Bagaż",
-    flight: "Sprawdź lot",
+    flight: "Numer lotu (opcjonalnie)",
+    returnTrip: "Dodaj podróż powrotną",
     flightPh: "Numer lotu, jeśli go masz",
     seats: "Foteliki",
     priceAsk: "Stałą cenę potwierdzamy na WhatsApp.",
@@ -278,6 +359,13 @@ const ui = {
     vehicles: { standard: "Taksówka standard", comfort: "Comfort", big: "Duża taksówka", minivan: "Minivan" },
     whyTitle: "Dlaczego my",
     why: ["Niezawodna firma", "Nowe pojazdy", "Flota Mercedes", "Transfer premium", "Monitoring lotu"],
+    whyBody: [
+      "Transfery potwierdzone przed podróżą.",
+      "Czyste, nowe auta gotowe na lotnisko.",
+      "Sedany E-Class i vany V-Class dla grup.",
+      "Prywatne auto i odbiór przy przylocie.",
+      "Śledzimy lot i dopasowujemy odbiór.",
+    ],
     galleryKicker: "Galeria",
     galleryTitle: "Zdjęcia",
     photo: "Zdjęcie floty",
@@ -285,7 +373,7 @@ const ui = {
     videoLead: "Mercedesy, miejsce na bagaż i foteliki.",
     legalKicker: "Oficjalna taksówka",
     legalTitle: "Podróżuj bezpiecznie i legalnie",
-    legalBody: "Jesteśmy licencjonowaną taksówką. Szukaj znaku TAXI na dachu i żółtych tablic.",
+    legalBody: "Licencjonowana usługa taksówkowa. Szukaj znaku TAXI na dachu i żółtych tablic.",
     rateTitle: "Oceń NapaPro Transfers w Google",
     rateBody: "Twoja opinia pomaga innym znaleźć pewny transfer na Cyprze.",
     rateCta: "Zostaw opinię 5 gwiazdek",
@@ -293,15 +381,15 @@ const ui = {
     faq: [
       {
         q: "Ile kosztuje prywatna taksówka z lotniska Larnaka do Ayia Napa lub Protaras?",
-        a: "Dokładną cenę potwierdzamy na WhatsApp przed podróżą. Zależy od auta, adresu, liczby osób i bagażu. Na tej stronie nie pobieramy płatności.",
+        a: "Lotnisko Larnaka do Ayia Napa: taksówka od €65, duża taksówka od €80. Lotnisko Larnaka do Protaras: taksówka od €75, duża taksówka od €90. Dokładną stałą cenę potwierdzamy na WhatsApp przed podróżą, zależnie od adresu, liczby osób i bagażu. Na tej stronie nie pobieramy płatności.",
       },
       {
-        q: "Jak zarezerwować transfer z NapaProTransfer?",
-        a: "Bezpośrednio przez WhatsApp lub telefon +357 99963259, albo e-mail costastaxiservice@gmail.com. Wcześniejsze transfery działają 24/7.",
+        q: "Jak zarezerwować transfer z NapaPro Transfers?",
+        a: "Bezpośrednio przez WhatsApp lub telefon +357 99 963259, albo e-mail costastaxiservice@gmail.com. Wcześniejsze transfery działają 24/7.",
       },
       {
         q: "Jakie płatności są akceptowane?",
-        a: "NapaProTransfer przyjmuje gotówkę i kartę.",
+        a: "NapaPro Transfers przyjmuje gotówkę i kartę.",
       },
       {
         q: "Czy robicie transfery na lotnisko Pafos i dalekie trasy na Cyprze?",
@@ -339,7 +427,8 @@ const ui = {
     vehicle: "Véhicule",
     pax: "Passagers",
     bags: "Bagages",
-    flight: "Suivi de vol",
+    flight: "Numéro de vol (optionnel)",
+    returnTrip: "Ajouter un retour",
     flightPh: "Numéro de vol, si vous l'avez",
     seats: "Sièges bébé",
     priceAsk: "Le prix fixe est confirmé sur WhatsApp.",
@@ -360,6 +449,13 @@ const ui = {
     vehicles: { standard: "Taxi standard", comfort: "Comfort", big: "Grand taxi", minivan: "Minivan" },
     whyTitle: "Pourquoi nous",
     why: ["Entreprise fiable", "Véhicules récents", "Flotte Mercedes", "Transfert premium", "Suivi de vol"],
+    whyBody: [
+      "Transferts confirmés avant votre départ.",
+      "Voitures récentes et propres pour l'aéroport.",
+      "Berlines E-Class et vans V-Class pour les groupes.",
+      "Voiture privée et accueil aux arrivées.",
+      "Nous suivons votre vol et ajustons la prise en charge.",
+    ],
     galleryKicker: "Galerie",
     galleryTitle: "Photos",
     photo: "Photo de la flotte",
@@ -367,7 +463,7 @@ const ui = {
     videoLead: "Mercedes, espace bagages et sièges enfants.",
     legalKicker: "Taxi officiel",
     legalTitle: "Voyagez en sécurité, voyagez légal",
-    legalBody: "Nous sommes un taxi agréé. Cherchez le signe TAXI sur le toit et les plaques jaunes.",
+    legalBody: "Service de taxi agréé. Cherchez le signe TAXI sur le toit et les plaques jaunes.",
     rateTitle: "Notez NapaPro Transfers sur Google",
     rateBody: "Votre avis aide d'autres voyageurs à trouver un transfert fiable à Chypre.",
     rateCta: "Laisser un avis 5 étoiles",
@@ -375,15 +471,15 @@ const ui = {
     faq: [
       {
         q: "Quel est le prix d'un taxi privé de l'aéroport de Larnaca vers Ayia Napa ou Protaras ?",
-        a: "Le prix exact est confirmé sur WhatsApp avant le trajet. Il dépend du véhicule, de l'adresse, des passagers et des bagages. Aucun paiement n'est pris sur ce site.",
+        a: "Aéroport de Larnaca vers Ayia Napa : taxi dès €65, grand taxi dès €80. Aéroport de Larnaca vers Protaras : taxi dès €75, grand taxi dès €90. Le prix fixe exact est confirmé sur WhatsApp avant le trajet, selon l'adresse, les passagers et les bagages. Aucun paiement n'est pris sur ce site.",
       },
       {
-        q: "Comment réserver un transfert avec NapaProTransfer ?",
-        a: "Directement par WhatsApp ou téléphone au +357 99963259, ou par e-mail à costastaxiservice@gmail.com. Les transferts réservés fonctionnent 24h/24.",
+        q: "Comment réserver un transfert avec NapaPro Transfers ?",
+        a: "Directement par WhatsApp ou téléphone au +357 99 963259, ou par e-mail à costastaxiservice@gmail.com. Les transferts réservés fonctionnent 24h/24.",
       },
       {
         q: "Quels moyens de paiement acceptez-vous ?",
-        a: "NapaProTransfer accepte les espèces et la carte.",
+        a: "NapaPro Transfers accepte les espèces et la carte.",
       },
       {
         q: "Proposez-vous l'aéroport de Paphos et les longues distances à Chypre ?",
@@ -421,7 +517,8 @@ const ui = {
     vehicle: "רכב",
     pax: "נוסעים",
     bags: "מזוודות",
-    flight: "בדיקת טיסה",
+    flight: "מספר טיסה (אופציונלי)",
+    returnTrip: "הוסף נסיעת חזור",
     flightPh: "מספר טיסה, אם יש",
     seats: "מושבי תינוק",
     priceAsk: "המחיר הקבוע מאושר ב-WhatsApp.",
@@ -442,6 +539,13 @@ const ui = {
     vehicles: { standard: "מונית סטנדרט", comfort: "Comfort", big: "מונית גדולה", minivan: "מיניוואן" },
     whyTitle: "למה אנחנו",
     why: ["חברה אמינה", "רכבים חדשים", "צי מרצדס", "הסעה פרימיום", "מעקב טיסה"],
+    whyBody: [
+      "הסעות בהזמנה מראש, מאושרות לפני הנסיעה.",
+      "רכבים חדשים ונקיים לשדה התעופה.",
+      "סדאן E-Class וואנים V-Class לקבוצות.",
+      "רכב פרטי ומפגש בהגעה.",
+      "אנחנו עוקבים אחרי הטיסה ומתאימים את האיסוף.",
+    ],
     galleryKicker: "גלריה",
     galleryTitle: "תמונות",
     photo: "תמונת צי",
@@ -449,7 +553,7 @@ const ui = {
     videoLead: "מרצדס, מקום למזוודות וכיסאות בטיחות.",
     legalKicker: "מונית רשמית",
     legalTitle: "סעו בטוח, סעו חוקי",
-    legalBody: "אנחנו מונית מורשית. חפשו שלט TAXI על הגג ולוחיות צהובות.",
+    legalBody: "שירות מונית מורשה. חפשו שלט TAXI על הגג ולוחיות צהובות.",
     rateTitle: "דרגו את NapaPro Transfers בגוגל",
     rateBody: "המשוב שלכם עוזר לנוסעים אחרים למצוא הסעה אמינה בקפריסין.",
     rateCta: "ביקורת 5 כוכבים",
@@ -457,15 +561,15 @@ const ui = {
     faq: [
       {
         q: "כמה עולה מונית פרטית משדה התעופה לרנקה לאיה נאפה או לפרוטארס?",
-        a: "המחיר המדויק מאושר ב-WhatsApp לפני הנסיעה. הוא תלוי ברכב, בכתובת, בנוסעים ובמזוודות. אין תשלום באתר הזה.",
+        a: "משדה התעופה לרנקה לאיה נאפה: מונית החל מ־€65, מונית גדולה החל מ־€80. משדה התעופה לרנקה לפרוטארס: מונית החל מ־€75, מונית גדולה החל מ־€90. המחיר הקבוע המדויק מאושר ב-WhatsApp לפני הנסיעה, לפי הכתובת, הנוסעים והמזוודות. אין תשלום באתר הזה.",
       },
       {
-        q: "איך מזמינים הסעה ב-NapaProTransfer?",
-        a: "ישירות ב-WhatsApp או בטלפון +357 99963259, או במייל costastaxiservice@gmail.com. הסעות בהזמנה מראש פועלות 24/7.",
+        q: "איך מזמינים הסעה ב-NapaPro Transfers?",
+        a: "ישירות ב-WhatsApp או בטלפון +357 99 963259, או במייל costastaxiservice@gmail.com. הסעות בהזמנה מראש פועלות 24/7.",
       },
       {
         q: "אילו אמצעי תשלום מתקבלים?",
-        a: "NapaProTransfer מקבל מזומן וכרטיס.",
+        a: "NapaPro Transfers מקבל מזומן וכרטיס.",
       },
       {
         q: "האם יש הסעות לשדה התעופה פאפוס וליעדים רחוקים בקפריסין?",
@@ -486,8 +590,8 @@ const ui = {
     skip: "Zum Inhalt",
     region: "Region Famagusta & Zypern 24/7",
     pill: "Region Famagusta  |  Service 24/7",
-    titleA: "Private Transfers in",
-    titleB: "Ayia Napa, Protaras & Flughäfen",
+    titleA: "Premium-Transfers in",
+    titleB: "Ayia Napa, Protaras und an den Flughäfen",
     lead: "Professionelle Transfers mit Mercedes-Flotte. Abholung von Larnaca und Paphos, Festpreis, keine versteckten Kosten.",
     routes: "Taxi Ayia Napa · Protaras Transfers · Flughafen Larnaca nach Ayia Napa",
     chipSeat: "Kindersitze",
@@ -503,7 +607,8 @@ const ui = {
     vehicle: "Fahrzeug",
     pax: "Personen",
     bags: "Gepäck",
-    flight: "Flug prüfen",
+    flight: "Flugnummer (optional)",
+    returnTrip: "Rückfahrt hinzufügen",
     flightPh: "Flugnummer, falls vorhanden",
     seats: "Kindersitze",
     priceAsk: "Der Festpreis wird per WhatsApp bestätigt.",
@@ -524,6 +629,13 @@ const ui = {
     vehicles: { standard: "Standard-Taxi", comfort: "Comfort", big: "Großes Taxi", minivan: "Minivan" },
     whyTitle: "Warum wir",
     why: ["Zuverlässiges Unternehmen", "Neue Fahrzeuge", "Mercedes-Flotte", "Premium-Transfer", "Flugüberwachung"],
+    whyBody: [
+      "Vorgebuchte Transfers, vor der Fahrt bestätigt.",
+      "Saubere, neue Autos für den Flughafen.",
+      "E-Class Limousinen und V-Class Vans für Gruppen.",
+      "Privates Auto und Abholung bei der Ankunft.",
+      "Wir verfolgen Ihren Flug und passen die Abholung an.",
+    ],
     galleryKicker: "Galerie",
     galleryTitle: "Fotos",
     photo: "Flottenfoto",
@@ -531,7 +643,7 @@ const ui = {
     videoLead: "Mercedes, Gepäckraum und Kindersitze.",
     legalKicker: "Offizielles Taxi",
     legalTitle: "Sicher und legal unterwegs",
-    legalBody: "Wir sind ein lizenziertes Taxi. Achten Sie auf das TAXI-Schild und die gelben Kennzeichen.",
+    legalBody: "Lizenzierter Taxi-Service. Achten Sie auf das TAXI-Schild und die gelben Kennzeichen.",
     rateTitle: "NapaPro Transfers bei Google bewerten",
     rateBody: "Ihre Bewertung hilft anderen, einen zuverlässigen Transfer auf Zypern zu finden.",
     rateCta: "5-Sterne-Bewertung",
@@ -539,15 +651,15 @@ const ui = {
     faq: [
       {
         q: "Was kostet ein privates Taxi vom Flughafen Larnaca nach Ayia Napa oder Protaras?",
-        a: "Der genaue Preis wird vor der Fahrt per WhatsApp bestätigt. Er hängt von Fahrzeug, Adresse, Personen und Gepäck ab. Auf dieser Seite wird nicht bezahlt.",
+        a: "Flughafen Larnaca nach Ayia Napa: Taxi ab €65, großes Taxi ab €80. Flughafen Larnaca nach Protaras: Taxi ab €75, großes Taxi ab €90. Der genaue Festpreis wird vor der Fahrt per WhatsApp bestätigt, je nach Adresse, Personen und Gepäck. Auf dieser Seite wird nicht bezahlt.",
       },
       {
-        q: "Wie buche ich einen Transfer bei NapaProTransfer?",
-        a: "Direkt per WhatsApp oder Telefon unter +357 99963259, oder per E-Mail an costastaxiservice@gmail.com. Vorgebuchte Transfers laufen rund um die Uhr.",
+        q: "Wie buche ich einen Transfer bei NapaPro Transfers?",
+        a: "Direkt per WhatsApp oder Telefon unter +357 99 963259, oder per E-Mail an costastaxiservice@gmail.com. Vorgebuchte Transfers laufen rund um die Uhr.",
       },
       {
         q: "Welche Zahlungsarten werden akzeptiert?",
-        a: "NapaProTransfer akzeptiert Barzahlung und Karte.",
+        a: "NapaPro Transfers akzeptiert Barzahlung und Karte.",
       },
       {
         q: "Gibt es Transfers zum Flughafen Paphos und Langstrecken auf Zypern?",
@@ -606,6 +718,9 @@ export function Site() {
   const [bags, setBags] = useState(0);
   const [flight, setFlight] = useState("");
   const [seats, setSeats] = useState(0);
+  const [returnTrip, setReturnTrip] = useState(false);
+  const [returnDate, setReturnDate] = useState("");
+  const [returnTime, setReturnTime] = useState("");
   const [shot, setShot] = useState<number | "legal" | null>(null);
   const [google, setGoogle] = useState<GoogleRating | null>(null);
   const [mapSrc, setMapSrc] = useState("");
@@ -647,7 +762,7 @@ export function Site() {
     const timer = window.setTimeout(() => {
       const hl = lang === "el" ? "el" : lang === "he" ? "iw" : lang;
       setMapSrc(
-        `https://maps.google.com/maps?saddr=${encodeURIComponent(from)}&daddr=${encodeURIComponent(to)}&output=embed&hl=${hl}`,
+        `https://maps.google.com/maps?saddr=${encodeURIComponent(from)}&daddr=${encodeURIComponent(to)}&dirflg=d&output=embed&hl=${hl}`,
       );
     }, 700);
     return () => window.clearTimeout(timer);
@@ -681,6 +796,7 @@ export function Site() {
     `Baby seats: ${seats}`,
     `Flight: ${flight.trim() || "-"}`,
     `Payment: ${pay === "card" ? "Card" : "Cash"}`,
+    ...(returnTrip ? [`Return date: ${returnDate}`, `Return time: ${returnTime}`] : []),
   ].join("\n");
 
   const field =
@@ -695,36 +811,7 @@ export function Site() {
         {t.skip}
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
-          <a href="#top" className="flex min-w-0 items-center gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gold text-ink">
-              <Car className="size-5" aria-hidden="true" />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold tracking-wide">
-                NapaPro<span className="text-gold">Transfers</span>
-              </span>
-              <span className="block truncate text-[10px] uppercase tracking-widest text-mist">{t.region}</span>
-            </span>
-          </a>
-          <label className="sr-only" htmlFor="lang">
-            Language
-          </label>
-          <select
-            id="lang"
-            value={lang}
-            onChange={(e) => chooseLang(e.target.value as Lang)}
-            className="h-10 shrink-0 rounded-lg bg-gold px-2 text-sm font-semibold text-ink"
-          >
-            {LANGS.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </header>
+      <SiteHeader lang={lang} onLang={chooseLang} home />
 
       <main id="main">
         <section id="top" className="mx-auto max-w-5xl px-4 py-6 md:py-10">
@@ -745,10 +832,10 @@ export function Site() {
               {t.pill}
             </p>
             <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-              {t.titleA} <span className="text-gold">{t.titleB}</span>
+              {t.titleA}{" "}
+              <span className="text-gold">{t.titleB}</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist md:text-base">{t.lead}</p>
-            <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-cream">{t.routes}</p>
             <ul className="mt-5 flex flex-wrap gap-2 text-sm">
               <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2">
                 <Baby className="size-4 text-gold" aria-hidden="true" />
@@ -849,16 +936,37 @@ export function Site() {
                 </label>
               </div>
             </div>
+            <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="size-5 accent-[#f5c400]"
+                checked={returnTrip}
+                onChange={(e) => setReturnTrip(e.target.checked)}
+              />
+              {t.returnTrip}
+            </label>
+            {returnTrip ? (
+              <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+                <label className="block text-[11px] font-medium uppercase tracking-widest text-mist">
+                  {t.when}
+                  <input className={field} required type="date" value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />
+                </label>
+                <label className="block text-[11px] font-medium uppercase tracking-widest text-mist">
+                  {t.timeLabel}
+                  <input className={field} required type="time" value={returnTime} onChange={(e) => setReturnTime(e.target.value)} />
+                </label>
+              </div>
+            ) : null}
             <p className="mt-4 text-[11px] font-medium uppercase tracking-widest text-mist">{t.popular}</p>
-            <div className="mt-2 flex min-w-0 gap-2 overflow-x-auto pb-1">
+            <div className="mt-2 flex min-w-0 flex-wrap gap-2 pb-1">
               {spots[lang].map((place) => (
                 <button
                   key={place}
                   type="button"
                   className={
                     dest === place
-                      ? "h-10 shrink-0 rounded-full bg-gold px-3 text-sm font-semibold text-ink"
-                      : "h-10 shrink-0 rounded-full border border-line px-3 text-sm"
+                      ? "h-10 rounded-full bg-gold px-3 text-sm font-semibold text-ink"
+                      : "h-10 rounded-full border border-line px-3 text-sm"
                   }
                   onClick={() => setDest(place)}
                 >
@@ -904,6 +1012,44 @@ export function Site() {
           </div>
         </section>
 
+        <section id="prices" className="scroll-mt-24 border-t border-line">
+          <div className="mx-auto max-w-5xl px-4 py-14">
+            <h2 className="text-center text-3xl font-semibold">{priceCopy[lang].title}</h2>
+            <div className="mt-8 overflow-x-auto rounded-3xl border border-line bg-panel">
+              <table className="w-full min-w-[520px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-line text-xs uppercase tracking-widest text-mist">
+                    <th scope="col" className="px-5 py-4 font-medium">{priceCopy[lang].route}</th>
+                    <th scope="col" className="px-5 py-4 font-medium">{priceCopy[lang].taxi}</th>
+                    <th scope="col" className="px-5 py-4 font-medium">{priceCopy[lang].bigTaxi}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {transferPages
+                    .filter((item) => item.prices)
+                    .map((item) => (
+                      <tr key={item.slug} className="border-b border-line last:border-b-0">
+                        <th scope="row" className="px-5 py-4 font-semibold">
+                          <a href={`/${item.slug}`} className="hover:text-gold">
+                            {routeLabel(item.slug, lang, item.h1)}
+                          </a>
+                          <span className="mt-0.5 block text-xs font-normal text-mist">{item.distance}</span>
+                        </th>
+                        <td className="px-5 py-4">
+                          {priceCopy[lang].from} <span className="text-base font-semibold text-gold">€{item.prices?.taxi}</span>
+                        </td>
+                        <td className="px-5 py-4">
+                          {priceCopy[lang].from} <span className="text-base font-semibold text-gold">€{item.prices?.bigTaxi}</span>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-mist">{priceCopy[lang].note}</p>
+          </div>
+        </section>
+
         <section id="routes" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-4 py-14">
             <h2 className="text-center text-3xl font-semibold">{localHeading[lang]}</h2>
@@ -911,7 +1057,7 @@ export function Site() {
               {localPages.map((item) => (
                 <li key={item.slug}>
                   <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
-                    <span className="block text-base font-semibold">{item.h1}</span>
+                    <span className="block text-base font-semibold">{routeLabel(item.slug, lang, item.h1)}</span>
                   </a>
                 </li>
               ))}
@@ -921,8 +1067,13 @@ export function Site() {
               {transferPages.map((item) => (
                 <li key={item.slug}>
                   <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
-                    <span className="block text-base font-semibold">{item.h1}</span>
-                    <span className="mt-1 block text-sm text-mist">{item.distance}</span>
+                    <span className="block text-base font-semibold">{routeLabel(item.slug, lang, item.h1)}</span>
+                    <span className="mt-1 block text-sm text-mist">
+                      {item.distance}
+                      {item.prices
+                        ? ` · ${priceCopy[lang].taxi} ${priceCopy[lang].from} €${item.prices.taxi} · ${priceCopy[lang].bigTaxi} ${priceCopy[lang].from} €${item.prices.bigTaxi}`
+                        : ""}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -940,6 +1091,7 @@ export function Site() {
                   <li key={label} className="rounded-3xl border border-line bg-panel p-4">
                     <Icon className="size-5 text-gold" aria-hidden="true" />
                     <h3 className="mt-3 text-base font-semibold leading-snug">{label}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-mist">{t.whyBody[i]}</p>
                   </li>
                 );
               })}
@@ -971,7 +1123,7 @@ export function Site() {
                   onClick={() => setShot(i)}
                   aria-label={t.enlarge}
                 >
-                  <img src={src} alt={t.photo} className="aspect-[4/3] w-full object-cover" />
+                  <img src={src} alt={photoAlts[lang][i]} className="aspect-[4/3] w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -1042,17 +1194,8 @@ export function Site() {
         </div>
       </section>
 
-      <footer className="border-t border-line px-4 py-10 text-center">
-        <p className="text-sm font-semibold tracking-[0.18em]">{t.footName}</p>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">{t.footBase}</p>
-        <p className="mt-4 text-sm">
-          <span className="text-mist">{t.footPhone} </span>
-          <a href={`tel:${PHONE_TEL}`} className="font-medium text-gold">
-            {PHONE_DISPLAY}
-          </a>
-        </p>
-        <p className="mt-6 text-xs text-inksoft">{t.rights}</p>
-      </footer>
+      <SiteFooter lang={lang} home />
+      <StickyContact lang={lang} />
 
       {shot !== null ? (
         <div
@@ -1067,7 +1210,7 @@ export function Site() {
           </button>
           <img
             src={shot === "legal" ? "/fleet/official-taxi.jpg" : photos[shot]}
-            alt={shot === "legal" ? t.legalTitle : t.photo}
+            alt={shot === "legal" ? t.legalTitle : photoAlts[lang][shot]}
             className="max-h-[85svh] max-w-full object-contain"
             onClick={(e) => e.stopPropagation()}
           />

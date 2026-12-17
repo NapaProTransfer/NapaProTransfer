@@ -4,7 +4,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SEO_SCHEMA_JSON } from "@/seo-schema";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "NapaProTransfer";
+const APP_NAME = "NapaPro Transfers";
 
 export const Route = createRootRoute({
   head: () => ({

@@ -1,10 +1,12 @@
+import { transferPages } from "./transfer-pages";
+
 export const SEO_SCHEMA_JSON = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "TaxiService",
       "@id": "https://napaprotransfer.com/#business",
-      name: "NapaProTransfer",
+      name: "NapaPro Transfers",
       url: "https://napaprotransfer.com",
       telephone: "+35799963259",
       email: "costastaxiservice@gmail.com",
@@ -47,28 +49,42 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
         "@type": "OfferCatalog",
         name: "Private Transfer Services",
         itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Standard Private Taxi Transfer",
-              description: "Private transfer to and from Larnaca Airport, Ayia Napa and Protaras. The exact price is confirmed on WhatsApp.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Big Taxi Transfer",
-              description: "Larger private taxi for more passengers and luggage. The exact price is confirmed on WhatsApp.",
-            },
-          },
+          ...transferPages.flatMap((page) =>
+            page.prices
+              ? [
+                  {
+                    "@type": "Offer",
+                    url: `https://napaprotransfer.com/${page.slug}`,
+                    itemOffered: { "@type": "Service", name: `${page.h1} — Taxi` },
+                    priceCurrency: "EUR",
+                    priceSpecification: {
+                      "@type": "PriceSpecification",
+                      priceCurrency: "EUR",
+                      minPrice: page.prices.taxi,
+                      description: "Starting price (from). Exact fixed price confirmed on WhatsApp before travel.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    url: `https://napaprotransfer.com/${page.slug}`,
+                    itemOffered: { "@type": "Service", name: `${page.h1} — Big taxi` },
+                    priceCurrency: "EUR",
+                    priceSpecification: {
+                      "@type": "PriceSpecification",
+                      priceCurrency: "EUR",
+                      minPrice: page.prices.bigTaxi,
+                      description: "Starting price (from). Exact fixed price confirmed on WhatsApp before travel.",
+                    },
+                  },
+                ]
+              : [],
+          ),
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
               name: "Mercedes V-Class Minivan Transfer",
-              description: "Spacious minivan transfer for families and groups. The exact price is confirmed on WhatsApp.",
+              description: "Spacious minivan transfer for families and groups. Price depends on the journey and is confirmed on WhatsApp.",
             },
           },
         ],
@@ -83,15 +99,15 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
           name: "How much does a private taxi from Larnaca Airport to Ayia Napa or Protaras cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The exact price is confirmed on WhatsApp before you travel. It depends on the vehicle, the address, the number of passengers and the luggage. No payment is taken on this website.",
+            text: "Larnaca Airport to Ayia Napa: taxi from €65, big taxi from €80. Larnaca Airport to Protaras: taxi from €75, big taxi from €90. The exact fixed price is confirmed on WhatsApp before you travel, depending on the address, passengers and luggage. No payment is taken on this website.",
           },
         },
         {
           "@type": "Question",
-          name: "How can I book a transfer with NapaProTransfer?",
+          name: "How can I book a transfer with NapaPro Transfers?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You can book directly via WhatsApp or phone at +357 99963259, or via email at costastaxiservice@gmail.com. Pre-booked transfers operate 24/7.",
+            text: "You can book directly via WhatsApp or phone at +357 99 963259, or via email at costastaxiservice@gmail.com. Pre-booked transfers operate 24/7.",
           },
         },
         {
@@ -99,7 +115,7 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
           name: "What payment methods are accepted?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "NapaProTransfer accepts both cash and card payments.",
+            text: "NapaPro Transfers accepts both cash and card payments.",
           },
         },
         {
@@ -107,7 +123,7 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
           name: "Do you offer transfers to Paphos Airport and long-distance destinations in Cyprus?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes, NapaProTransfer specializes in pre-booked private transfers between Ayia Napa, Protaras, Larnaca Airport (LCA), Paphos Airport (PFO), and long-distance intercity routes across Cyprus.",
+            text: "Yes, NapaPro Transfers specializes in pre-booked private transfers between Ayia Napa, Protaras, Larnaca Airport (LCA), Paphos Airport (PFO), and long-distance intercity routes across Cyprus.",
           },
         },
       ],

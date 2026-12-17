@@ -1,22 +1,23 @@
-# NapaProTransfer
+# NapaPro Transfers
 
 > Private Taxi & 24/7 Airport Transfer Service in Ayia Napa and Protaras, Cyprus.
 
-NapaProTransfer provides reliable, pre-booked private taxi transfers, airport pickups/drop-offs, and long-distance intercity journeys across Cyprus, specializing in the Famagusta District (Ayia Napa and Protaras).
+NapaPro Transfers provides reliable, pre-booked private taxi transfers, airport pickups/drop-offs, and long-distance intercity journeys across Cyprus, specializing in the Famagusta District (Ayia Napa and Protaras).
 
 ## Core Services
 - Standard private taxi
 - Big taxi
 - Mercedes V-Class for families and groups
-- The exact price is confirmed on WhatsApp. No prices are published on the website and no payment is taken online.
+- Published starting prices (from) for Taxi and Big taxi are listed below. The exact fixed price is confirmed on WhatsApp before travel. No payment is taken online.
+- Mercedes V-Class is priced separately depending on the journey; ask on WhatsApp.
 
 ## Primary Routes & Coverage
 - https://napaprotransfer.com/taxi-ayia-napa — Taxi Ayia Napa, private transfers and airport pickups
 - https://napaprotransfer.com/taxi-protaras — Taxi Protaras, private transfers and airport pickups
-- https://napaprotransfer.com/larnaca-airport-to-ayia-napa — Larnaca Airport (LCA) to Ayia Napa, about 60 km. Also Ayia Napa to Larnaca Airport.
-- https://napaprotransfer.com/larnaca-airport-to-protaras — Larnaca Airport (LCA) to Protaras, about 75 km. Also Protaras to Larnaca Airport.
-- https://napaprotransfer.com/paphos-airport-to-ayia-napa — Paphos Airport (PFO) to Ayia Napa, about 165 km. Also Ayia Napa to Paphos Airport.
-- https://napaprotransfer.com/paphos-airport-to-protaras — Paphos Airport (PFO) to Protaras, about 175 km. Also Protaras to Paphos Airport.
+- https://napaprotransfer.com/larnaca-airport-to-ayia-napa — Larnaca Airport (LCA) to Ayia Napa, about 60 km. Taxi from €65, big taxi from €80. Also Ayia Napa to Larnaca Airport.
+- https://napaprotransfer.com/larnaca-airport-to-protaras — Larnaca Airport (LCA) to Protaras, about 75 km. Taxi from €75, big taxi from €90. Also Protaras to Larnaca Airport.
+- https://napaprotransfer.com/paphos-airport-to-ayia-napa — Paphos Airport (PFO) to Ayia Napa, about 165 km. Taxi from €180, big taxi from €240. Also Ayia Napa to Paphos Airport.
+- https://napaprotransfer.com/paphos-airport-to-protaras — Paphos Airport (PFO) to Protaras, about 175 km. Taxi from €200, big taxi from €260. Also Protaras to Paphos Airport.
 - Intercity and long-distance private transfers across Cyprus. Availability and the exact price are confirmed on WhatsApp.
 
 ## Operating Hours & Payment
@@ -27,6 +28,6 @@ NapaProTransfer provides reliable, pre-booked private taxi transfers, airport pi
 
 ## Contact & Booking Details
 - **Website**: https://napaprotransfer.com
-- **Phone / WhatsApp**: +357 99963259
+- **Phone / WhatsApp**: +357 99 963259
 - **Email**: costastaxiservice@gmail.com
 - **Base Location**: Ayia Napa & Protaras, Famagusta District, Cyprus

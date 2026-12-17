@@ -10,6 +10,70 @@ export type TransferPage = {
   extraEl: string;
   returnTitle: string;
   returnBody: string;
+  /** Starting prices in EUR. Taxi / Big taxi only — V-Class is quoted separately. */
+  prices?: { taxi: number; bigTaxi: number };
+};
+
+export type PriceLang = "en" | "el" | "pl" | "fr" | "he" | "de";
+
+export const priceCopy: Record<
+  PriceLang,
+  { title: string; route: string; taxi: string; bigTaxi: string; from: string; note: string; prices: string }
+> = {
+  en: {
+    title: "Airport transfer prices",
+    route: "Route",
+    taxi: "Taxi",
+    bigTaxi: "Big taxi",
+    from: "from",
+    note: "Exact fixed price confirmed on WhatsApp before you travel. No payment is taken on this website.",
+    prices: "Prices",
+  },
+  el: {
+    title: "Τιμές μεταφοράς από αεροδρόμιο",
+    route: "Διαδρομή",
+    taxi: "Ταξί",
+    bigTaxi: "Μεγάλο ταξί",
+    from: "από",
+    note: "Η ακριβής σταθερή τιμή επιβεβαιώνεται στο WhatsApp πριν το ταξίδι. Δεν γίνεται πληρωμή σε αυτή τη σελίδα.",
+    prices: "Τιμές",
+  },
+  pl: {
+    title: "Ceny transferów lotniskowych",
+    route: "Trasa",
+    taxi: "Taksówka",
+    bigTaxi: "Duża taksówka",
+    from: "od",
+    note: "Dokładną stałą cenę potwierdzamy na WhatsApp przed podróżą. Na tej stronie nie pobieramy płatności.",
+    prices: "Ceny",
+  },
+  fr: {
+    title: "Prix des transferts aéroport",
+    route: "Trajet",
+    taxi: "Taxi",
+    bigTaxi: "Grand taxi",
+    from: "dès",
+    note: "Le prix fixe exact est confirmé sur WhatsApp avant le trajet. Aucun paiement n'est pris sur ce site.",
+    prices: "Prix",
+  },
+  he: {
+    title: "מחירי הסעות משדה התעופה",
+    route: "מסלול",
+    taxi: "מונית",
+    bigTaxi: "מונית גדולה",
+    from: "החל מ־",
+    note: "המחיר הקבוע המדויק מאושר ב-WhatsApp לפני הנסיעה. אין תשלום באתר הזה.",
+    prices: "מחירים",
+  },
+  de: {
+    title: "Preise für Flughafentransfers",
+    route: "Strecke",
+    taxi: "Taxi",
+    bigTaxi: "Großes Taxi",
+    from: "ab",
+    note: "Der genaue Festpreis wird vor der Fahrt per WhatsApp bestätigt. Auf dieser Seite wird nicht bezahlt.",
+    prices: "Preise",
+  },
 };
 
 export const transferPages: TransferPage[] = [
@@ -17,11 +81,12 @@ export const transferPages: TransferPage[] = [
     slug: "larnaca-airport-to-ayia-napa",
     title: "Larnaca Airport to Ayia Napa Taxi | Private Transfer",
     description:
-      "Private taxi from Larnaca Airport (LCA) to Ayia Napa. Mercedes fleet, flight monitoring and meet and greet. Availability and price confirmed on WhatsApp +357 99963259.",
+      "Private taxi from Larnaca Airport (LCA) to Ayia Napa from €65, big taxi from €80. Mercedes fleet, flight monitoring and meet and greet. Exact price confirmed on WhatsApp +357 99 963259.",
     h1: "Larnaca Airport to Ayia Napa",
     from: "Larnaca Airport (LCA)",
     to: "Ayia Napa",
     distance: "60 km",
+    prices: { taxi: 65, bigTaxi: 80 },
     extra:
       "Private taxi from Larnaca Airport to Ayia Napa, not a shared shuttle. The driver tracks the flight and meets you at arrivals, then drops you at any hotel, villa or address in Ayia Napa.",
     extraEl:
@@ -34,11 +99,12 @@ export const transferPages: TransferPage[] = [
     slug: "larnaca-airport-to-protaras",
     title: "Larnaca Airport to Protaras Taxi | Private Transfer",
     description:
-      "Private taxi from Larnaca Airport (LCA) to Protaras. Mercedes fleet, flight monitoring and meet and greet. Availability and price confirmed on WhatsApp +357 99963259.",
+      "Private taxi from Larnaca Airport (LCA) to Protaras from €75, big taxi from €90. Mercedes fleet, flight monitoring and meet and greet. Exact price confirmed on WhatsApp +357 99 963259.",
     h1: "Larnaca Airport to Protaras",
     from: "Larnaca Airport (LCA)",
     to: "Protaras",
     distance: "75 km",
+    prices: { taxi: 75, bigTaxi: 90 },
     extra:
       "Private taxi from Larnaca Airport to Protaras, including Fig Tree Bay and the hotels along the coast. One car for your group, with flight monitoring and meet and greet.",
     extraEl:
@@ -51,11 +117,12 @@ export const transferPages: TransferPage[] = [
     slug: "paphos-airport-to-ayia-napa",
     title: "Paphos Airport to Ayia Napa Taxi | Private Transfer",
     description:
-      "Private taxi from Paphos Airport (PFO) to Ayia Napa. Mercedes fleet, flight monitoring and meet and greet. Availability and price confirmed on WhatsApp +357 99963259.",
+      "Private taxi from Paphos Airport (PFO) to Ayia Napa from €180, big taxi from €240. Mercedes fleet, flight monitoring and meet and greet. Exact price confirmed on WhatsApp +357 99 963259.",
     h1: "Paphos Airport to Ayia Napa",
     from: "Paphos Airport (PFO)",
     to: "Ayia Napa",
     distance: "165 km",
+    prices: { taxi: 180, bigTaxi: 240 },
     extra:
       "Private long-distance taxi from Paphos Airport to Ayia Napa. You stay in one car for the whole journey, with space for luggage and child seats on request.",
     extraEl:
@@ -68,11 +135,12 @@ export const transferPages: TransferPage[] = [
     slug: "paphos-airport-to-protaras",
     title: "Paphos Airport to Protaras Taxi | Private Transfer",
     description:
-      "Private taxi from Paphos Airport (PFO) to Protaras. Mercedes fleet, flight monitoring and meet and greet. Availability and price confirmed on WhatsApp +357 99963259.",
+      "Private taxi from Paphos Airport (PFO) to Protaras from €200, big taxi from €260. Mercedes fleet, flight monitoring and meet and greet. Exact price confirmed on WhatsApp +357 99 963259.",
     h1: "Paphos Airport to Protaras",
     from: "Paphos Airport (PFO)",
     to: "Protaras",
     distance: "175 km",
+    prices: { taxi: 200, bigTaxi: 260 },
     extra:
       "Private long-distance taxi from Paphos Airport to Protaras. Direct to your hotel or address, without a shared coach or extra stops.",
     extraEl:
@@ -87,7 +155,7 @@ export const localPages: TransferPage[] = [
     slug: "taxi-ayia-napa",
     title: "Taxi Ayia Napa | Private Transfers",
     description:
-      "Taxi Ayia Napa for hotels, nights out, Protaras and private airport transfers to Larnaca and Paphos. Mercedes fleet. Book on WhatsApp +357 99963259.",
+      "Taxi Ayia Napa for hotels, nights out, Protaras and private airport transfers. Larnaca Airport taxi from €65, big taxi from €80. Book on WhatsApp +357 99 963259.",
     h1: "Taxi Ayia Napa",
     from: "Ayia Napa",
     to: "your destination",
@@ -103,7 +171,7 @@ export const localPages: TransferPage[] = [
     slug: "taxi-protaras",
     title: "Taxi Protaras | Private Transfers",
     description:
-      "Taxi Protaras for hotels, Ayia Napa and private airport transfers to Larnaca and Paphos. Mercedes fleet. Book on WhatsApp +357 99963259.",
+      "Taxi Protaras for hotels, Ayia Napa and private airport transfers. Larnaca Airport taxi from €75, big taxi from €90. Book on WhatsApp +357 99 963259.",
     h1: "Taxi Protaras",
     from: "Protaras",
     to: "your destination",

@@ -250,12 +250,12 @@ export const copy: Record<Lang, Copy> = {
     reviewsCta: "Read & review on Google",
     waYes: "Yes",
     waNo: "No",
-    quoteHead: "NapaProTransfer quote",
+    quoteHead: "NapaPro Transfers quote",
   },
   el: {
-    metaTitle: "NapaProTransfer — Επίσημο ταξί, Αγία Νάπα & Πρωταράς",
+    metaTitle: "NapaPro Transfers — Επίσημο ταξί, Αγία Νάπα & Πρωταράς",
     metaDesc:
-      "Επίσημα ταξί Mercedes σε Αγία Νάπα και Πρωταρά. Αεροδρόμιο, ομάδες και μεγάλες διαδρομές σε όλη την Κύπρο. Κάλεσε ή WhatsApp +357 99963259.",
+      "Επίσημα ταξί Mercedes σε Αγία Νάπα και Πρωταρά. Αεροδρόμιο, ομάδες και μεγάλες διαδρομές σε όλη την Κύπρο. Κάλεσε ή WhatsApp +357 99 963259.",
     navFleet: "Στόλος",
     navServices: "Υπηρεσίες",
     navWhy: "Γιατί εμάς",
@@ -412,7 +412,7 @@ export const copy: Record<Lang, Copy> = {
     reviewsCta: "Διάβασε & γράψε στο Google",
     waYes: "Ναι",
     waNo: "Όχι",
-    quoteHead: "Προσφορά NapaProTransfer",
+    quoteHead: "Προσφορά NapaPro Transfers",
   },
 };
 
