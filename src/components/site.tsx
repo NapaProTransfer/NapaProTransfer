@@ -16,7 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { GOOGLE_REVIEW, WA_BASE } from "@/content";
-import { localPages, priceCopy, transferPages } from "@/transfer-pages";
+import { localPages, priceCopy, routeContent, transferPages } from "@/transfer-pages";
 import { SiteFooter, SiteHeader, StickyContact, routeLabel } from "@/components/site-chrome";
 import { getGoogleRating, type GoogleRating } from "@/lib/google-rating";
 
@@ -822,6 +822,7 @@ export function Site() {
               width="1600"
               height="1067"
               fetchPriority="high"
+              decoding="async"
               className="aspect-[4/3] w-full object-cover object-[32%_center] md:aspect-[21/9]"
             />
           </figure>
@@ -1058,6 +1059,11 @@ export function Site() {
                 <li key={item.slug}>
                   <a href={`/${item.slug}`} className="block rounded-3xl border border-line bg-panel px-5 py-5">
                     <span className="block text-base font-semibold">{routeLabel(item.slug, lang, item.h1)}</span>
+                    <span className="mt-1 block text-sm text-mist">
+                      {item.slug === "taxi-ayia-napa"
+                        ? `${priceCopy[lang].taxi} Larnaca Airport ${priceCopy[lang].from} €65 · Paphos Airport ${priceCopy[lang].from} €180`
+                        : `${priceCopy[lang].taxi} Larnaca Airport ${priceCopy[lang].from} €75 · Paphos Airport ${priceCopy[lang].from} €200`}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -1070,6 +1076,7 @@ export function Site() {
                     <span className="block text-base font-semibold">{routeLabel(item.slug, lang, item.h1)}</span>
                     <span className="mt-1 block text-sm text-mist">
                       {item.distance}
+                      {routeContent[item.slug] ? ` · ${routeContent[item.slug].duration}` : ""}
                       {item.prices
                         ? ` · ${priceCopy[lang].taxi} ${priceCopy[lang].from} €${item.prices.taxi} · ${priceCopy[lang].bigTaxi} ${priceCopy[lang].from} €${item.prices.bigTaxi}`
                         : ""}
@@ -1123,7 +1130,7 @@ export function Site() {
                   onClick={() => setShot(i)}
                   aria-label={t.enlarge}
                 >
-                  <img src={src} alt={photoAlts[lang][i]} className="aspect-[4/3] w-full object-cover" />
+                  <img src={src} alt={photoAlts[lang][i]} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -1138,7 +1145,7 @@ export function Site() {
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-mist">{t.legalBody}</p>
             </div>
             <button type="button" className="overflow-hidden rounded-2xl" onClick={() => setShot("legal")} aria-label={t.enlarge}>
-              <img src="/fleet/official-taxi.jpg" alt={t.legalTitle} className="w-full object-cover" />
+              <img src="/fleet/official-taxi.jpg" alt={t.legalTitle} loading="lazy" decoding="async" className="w-full object-cover" />
             </button>
           </div>
         </section>

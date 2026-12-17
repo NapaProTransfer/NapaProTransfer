@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, MessageCircle, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
-import { priceCopy, transferPages, localPages, transferUrl, type TransferPage } from "@/transfer-pages";
+import { priceCopy, transferPages, localPages, allPages, routeContent, transferUrl, type TransferPage } from "@/transfer-pages";
 import { SiteFooter, SiteHeader, StickyContact, routeLabel } from "@/components/site-chrome";
 
 type Lang = "en" | "el" | "pl" | "fr" | "he" | "de";
@@ -17,7 +17,7 @@ const LANGS: { id: Lang; label: string }[] = [
 
 const ui: Record<
   Lang,
-  { home: string; book: string; others: string; confirm: string; back: string; about: string; included: string; includedItems: string[]; returnTitle: string; returnBody: string; late: string; lateA: string }
+  { home: string; book: string; others: string; confirm: string; back: string; about: string; included: string; includedItems: string[]; returnTitle: string; returnBody: string; late: string; lateA: string; faq: string; how: string; steps: string[]; trust: string; related: string; form: string; areas: string }
 > = {
   en: {
     home: "Home",
@@ -32,6 +32,13 @@ const ui: Record<
     returnBody: "Book the return journey the same way on WhatsApp and send your flight time so the pickup is on time.",
     late: "What if the flight is late?",
     lateA: "The driver monitors the flight and meets you at arrivals.",
+    faq: "Frequently asked questions",
+    how: "How booking works",
+    steps: ["Message us on WhatsApp with your route, date, time and flight number.", "We confirm availability and the exact fixed price in the chat.", "Your driver monitors the flight and meets you at arrivals — pay by cash or card."],
+    trust: "Licensed taxi · Flight monitoring · Free child seats · Cash or card · No prepayment",
+    related: "Related transfers",
+    form: "Prefer a form? Use the booking form on the homepage",
+    areas: "Areas we serve",
   },
   el: {
     home: "Αρχική",
@@ -46,6 +53,13 @@ const ui: Record<
     returnBody: "Κλείστε την επιστροφή με τον ίδιο τρόπο στο WhatsApp και στείλτε την ώρα πτήσης για έγκαιρη παραλαβή.",
     late: "Αν αργήσει η πτήση;",
     lateA: "Ο οδηγός παρακολουθεί την πτήση και σας παραλαμβάνει στις αφίξεις.",
+    faq: "Συχνές ερωτήσεις",
+    how: "Πώς γίνεται η κράτηση",
+    steps: ["Στείλτε μας μήνυμα στο WhatsApp με διαδρομή, ημερομηνία, ώρα και αριθμό πτήσης.", "Επιβεβαιώνουμε διαθεσιμότητα και ακριβή σταθερή τιμή στη συνομιλία.", "Ο οδηγός παρακολουθεί την πτήση και σας παραλαμβάνει στις αφίξεις — πληρωμή με μετρητά ή κάρτα."],
+    trust: "Αδειούχο ταξί · Παρακολούθηση πτήσης · Δωρεάν παιδικά καθίσματα · Μετρητά ή κάρτα · Χωρίς προπληρωμή",
+    related: "Σχετικές μεταφορές",
+    form: "Προτιμάτε φόρμα; Χρησιμοποιήστε τη φόρμα κράτησης στην αρχική",
+    areas: "Περιοχές που εξυπηρετούμε",
   },
   pl: {
     home: "Start",
@@ -60,6 +74,13 @@ const ui: Record<
     returnBody: "Powrót zarezerwuj tak samo przez WhatsApp i podaj godzinę lotu, aby odbiór był na czas.",
     late: "Co jeśli lot się spóźni?",
     lateA: "Kierowca śledzi lot i odbiera przy przylocie.",
+    faq: "Najczęstsze pytania",
+    how: "Jak działa rezerwacja",
+    steps: ["Napisz do nas na WhatsApp: trasa, data, godzina i numer lotu.", "Potwierdzamy dostępność i dokładną stałą cenę na czacie.", "Kierowca śledzi lot i odbiera przy przylocie — płatność gotówką lub kartą."],
+    trust: "Licencjonowana taksówka · Monitoring lotu · Darmowe foteliki · Gotówka lub karta · Bez przedpłaty",
+    related: "Powiązane transfery",
+    form: "Wolisz formularz? Użyj formularza rezerwacji na stronie głównej",
+    areas: "Obsługiwane obszary",
   },
   fr: {
     home: "Accueil",
@@ -74,6 +95,13 @@ const ui: Record<
     returnBody: "Réservez le retour de la même façon sur WhatsApp et envoyez l'heure de vol pour une prise en charge à l'heure.",
     late: "Et si le vol a du retard ?",
     lateA: "Le chauffeur suit le vol et vous attend aux arrivées.",
+    faq: "Questions fréquentes",
+    how: "Comment réserver",
+    steps: ["Écrivez-nous sur WhatsApp : trajet, date, heure et numéro de vol.", "Nous confirmons la disponibilité et le prix fixe exact dans la conversation.", "Le chauffeur suit le vol et vous attend aux arrivées — espèces ou carte."],
+    trust: "Taxi licencié · Suivi de vol · Sièges enfants gratuits · Espèces ou carte · Sans prépaiement",
+    related: "Transferts liés",
+    form: "Vous préférez un formulaire ? Utilisez celui de la page d'accueil",
+    areas: "Zones desservies",
   },
   he: {
     home: "דף הבית",
@@ -88,6 +116,13 @@ const ui: Record<
     returnBody: "הזמינו את החזור באותו אופן ב-WhatsApp ושלחו את שעת הטיסה כדי שהאיסוף יהיה בזמן.",
     late: "מה קורה אם הטיסה מתעכבת?",
     lateA: "הנהג עוקב אחרי הטיסה ופוגש אתכם בהגעה.",
+    faq: "שאלות נפוצות",
+    how: "איך ההזמנה עובדת",
+    steps: ["שלחו לנו הודעת WhatsApp עם המסלול, התאריך, השעה ומספר הטיסה.", "נאשר זמינות ומחיר קבוע מדויק בצ'אט.", "הנהג עוקב אחרי הטיסה ופוגש אתכם בהגעה — מזומן או כרטיס."],
+    trust: "מונית מורשית · מעקב טיסה · מושבי בטיחות חינם · מזומן או כרטיס · ללא תשלום מראש",
+    related: "הסעות קשורות",
+    form: "מעדיפים טופס? השתמשו בטופס ההזמנה בדף הבית",
+    areas: "אזורים שאנו משרתים",
   },
   de: {
     home: "Start",
@@ -102,6 +137,13 @@ const ui: Record<
     returnBody: "Buchen Sie die Rückfahrt genauso per WhatsApp und senden Sie Ihre Flugzeit, damit die Abholung pünktlich ist.",
     late: "Was passiert bei Flugverspätung?",
     lateA: "Der Fahrer verfolgt den Flug und holt Sie bei der Ankunft ab.",
+    faq: "Häufige Fragen",
+    how: "So funktioniert die Buchung",
+    steps: ["Schreiben Sie uns per WhatsApp: Strecke, Datum, Uhrzeit und Flugnummer.", "Wir bestätigen Verfügbarkeit und genauen Festpreis im Chat.", "Der Fahrer verfolgt den Flug und holt Sie bei der Ankunft ab — bar oder Karte."],
+    trust: "Lizenziertes Taxi · Flugüberwachung · Kostenlose Kindersitze · Bar oder Karte · Keine Vorauszahlung",
+    related: "Ähnliche Transfers",
+    form: "Lieber ein Formular? Nutzen Sie das Buchungsformular auf der Startseite",
+    areas: "Gebiete, die wir bedienen",
   },
 };
 
@@ -127,8 +169,22 @@ export function TransferPageView({ page }: { page: TransferPage }) {
   const [lang, setLang] = useState<Lang>("en");
   const t = ui[lang];
   const url = transferUrl(page.slug);
-  const message = `NapaPro Transfers booking\nRoute: ${page.from} to ${page.to}`;
+  const content = routeContent[page.slug];
+  const message = page.prices
+    ? `Hello, I need a taxi from ${page.from} to ${page.to} (from €${page.prices.taxi}).\nDate/time: \nPassengers: \nFlight: `
+    : `Hello, I need a taxi in ${page.from}.\nPickup: \nDestination: \nDate/time: \nPassengers: `;
   const wa = `${WA_BASE}?text=${encodeURIComponent(message)}`;
+  const relatedSlugs: Record<string, string[]> = {
+    "larnaca-airport-to-ayia-napa": ["larnaca-airport-to-protaras", "paphos-airport-to-ayia-napa", "taxi-ayia-napa"],
+    "larnaca-airport-to-protaras": ["larnaca-airport-to-ayia-napa", "paphos-airport-to-protaras", "taxi-protaras"],
+    "paphos-airport-to-ayia-napa": ["paphos-airport-to-protaras", "larnaca-airport-to-ayia-napa", "taxi-ayia-napa"],
+    "paphos-airport-to-protaras": ["paphos-airport-to-ayia-napa", "larnaca-airport-to-protaras", "taxi-protaras"],
+    "taxi-ayia-napa": ["larnaca-airport-to-ayia-napa", "paphos-airport-to-ayia-napa", "taxi-protaras"],
+    "taxi-protaras": ["larnaca-airport-to-protaras", "paphos-airport-to-protaras", "taxi-ayia-napa"],
+  };
+  const related = (relatedSlugs[page.slug] ?? [])
+    .map((slug) => allPages.find((item) => item.slug === slug))
+    .filter((item): item is TransferPage => Boolean(item));
 
   useEffect(() => {
     const saved = localStorage.getItem(LANG_KEY);
@@ -156,12 +212,36 @@ export function TransferPageView({ page }: { page: TransferPage }) {
           <span> / {routeLabel(page.slug, lang, page.h1)}</span>
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight">{routeLabel(page.slug, lang, page.h1)}</h1>
+        {page.distance && content ? (
+          <p className="mt-3 text-base text-mist">
+            {page.distance} · {content.duration}
+            {page.prices ? ` · ${priceCopy[lang].taxi} ${priceCopy[lang].from} €${page.prices.taxi}` : ""}
+          </p>
+        ) : null}
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href={wa}
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 bg-gold px-6 text-base font-semibold text-ink sm:flex-none"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            {t.book}
+          </a>
+          <a
+            href={`tel:${PHONE_TEL}`}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-none border border-line px-5 text-base font-medium text-gold"
+          >
+            <Phone className="size-4" aria-hidden="true" />
+            {PHONE_DISPLAY}
+          </a>
+        </div>
+        <p className="mt-3 text-sm text-mist">{t.trust}</p>
         <figure className="mt-6 overflow-hidden rounded-3xl border border-line">
           <img
             src={pagePhoto[page.slug] ?? "/fleet/seaside.jpg"}
             alt={`${routeLabel(page.slug, lang, page.h1)} — Mercedes taxi`}
             className="aspect-[16/9] w-full object-cover"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
           />
         </figure>
         {page.prices ? (
@@ -220,6 +300,24 @@ export function TransferPageView({ page }: { page: TransferPage }) {
         ) : null}
         <p className="mt-4 text-sm leading-relaxed text-cream">{t.confirm}</p>
         <p className="mt-3 text-sm leading-relaxed text-mist">{t.back}</p>
+        {content ? (
+          <>
+            <h2 className="mt-10 text-2xl font-semibold">{content.journeyTitle}</h2>
+            {content.journey.map((para) => (
+              <p key={para.slice(0, 32)} className="mt-3 text-sm leading-relaxed text-mist">
+                {para}
+              </p>
+            ))}
+            <h2 className="mt-10 text-2xl font-semibold">{lang === "en" ? content.areasTitle : t.areas}</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {content.areas.map((area) => (
+                <li key={area} className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm text-mist">
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <h2 className="mt-10 text-2xl font-semibold">{t.included}</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {t.includedItems.map((item) => (
@@ -229,6 +327,20 @@ export function TransferPageView({ page }: { page: TransferPage }) {
             </li>
           ))}
         </ul>
+        <h2 className="mt-10 text-2xl font-semibold">{t.how}</h2>
+        <ol className="mt-4 space-y-3">
+          {t.steps.map((step, i) => (
+            <li key={step} className="flex gap-3 rounded-2xl border border-line bg-panel px-4 py-3 text-sm leading-relaxed">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-bold text-ink">{i + 1}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-sm">
+          <a href="/#fare" className="font-medium text-gold">
+            {t.form}
+          </a>
+        </p>
         {page.returnTitle ? (
           <>
             <h2 className="mt-10 text-2xl font-semibold">{lang === "en" ? page.returnTitle : t.returnTitle}</h2>
@@ -242,25 +354,46 @@ export function TransferPageView({ page }: { page: TransferPage }) {
           <MessageCircle className="size-4" aria-hidden="true" />
           {t.book}
         </a>
+        <p className="mt-3 text-sm text-mist">{t.trust}</p>
         <p className="mt-4 text-sm">
           <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 font-medium text-gold">
             <Phone className="size-4" aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
         </p>
-        <h2 className="mt-12 text-2xl font-semibold">{t.late}</h2>
-        <p className="mt-3 text-sm leading-relaxed text-mist">{t.lateA}</p>
-        <h2 className="mt-12 text-2xl font-semibold">{t.others}</h2>
+        {content ? (
+          <>
+            <h2 className="mt-12 text-2xl font-semibold">{t.faq}</h2>
+            <div className="mt-4 space-y-3">
+              {content.faqs.map((faq) => (
+                <details key={faq.q} className="rounded-2xl border border-line bg-panel px-4 py-3">
+                  <summary className="cursor-pointer text-sm font-semibold">{faq.q}</summary>
+                  <p className="mt-2 text-sm leading-relaxed text-mist">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        ) : null}
+        <h2 className="mt-12 text-2xl font-semibold">{t.related}</h2>
         <ul className="mt-4 grid gap-3">
-          {[...localPages, ...transferPages]
-            .filter((item) => item.slug !== page.slug)
-            .map((item) => (
-              <li key={item.slug}>
-                <a href={`/${item.slug}`} className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium">
-                  {routeLabel(item.slug, lang, item.h1)}
-                </a>
-              </li>
-            ))}
+          {related.map((item) => (
+            <li key={item.slug}>
+              <a href={`/${item.slug}`} className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium hover:text-gold">
+                {routeLabel(item.slug, lang, item.h1)}
+                {item.prices ? (
+                  <span className="mt-1 block text-sm font-normal text-mist">
+                    {item.distance} · {priceCopy[lang].taxi} {priceCopy[lang].from} €{item.prices.taxi} · {priceCopy[lang].bigTaxi}{" "}
+                    {priceCopy[lang].from} €{item.prices.bigTaxi}
+                  </span>
+                ) : null}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/#prices" className="block rounded-2xl border border-line bg-panel px-4 py-4 text-sm font-medium hover:text-gold">
+              {priceCopy[lang].title}
+            </a>
+          </li>
         </ul>
       </main>
       <SiteFooter lang={lang} />
@@ -308,6 +441,19 @@ export function TransferPageView({ page }: { page: TransferPage }) {
                     }
                   : {}),
               },
+              ...(content
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      "@id": url + "#faq",
+                      mainEntity: content.faqs.map((faq) => ({
+                        "@type": "Question",
+                        name: faq.q,
+                        acceptedAnswer: { "@type": "Answer", text: faq.a },
+                      })),
+                    },
+                  ]
+                : []),
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Site } from "@/components/site";
 
-const title = "Taxi Ayia Napa & Protaras Transfers | Larnaca Airport";
+const title = "Taxi Ayia Napa & Protaras | Airport Transfers from €65";
 const description =
-  "Private airport transfers in Cyprus. Taxi Ayia Napa and Protaras transfers, including Larnaca Airport to Ayia Napa. Mercedes fleet. Book on WhatsApp.";
+  "Licensed Mercedes taxi Ayia Napa & Protaras, 24/7. Larnaca Airport from €65, Paphos from €180. Flight monitoring, free child seats. Book on WhatsApp.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://napaprotransfer.com/" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://napaprotransfer.com/fleet/seaside.jpg" },
+      { name: "robots", content: "index, follow" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
