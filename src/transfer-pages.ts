@@ -121,7 +121,7 @@ export const transferPages: TransferPage[] = [
     h1: "Paphos Airport to Ayia Napa",
     from: "Paphos Airport (PFO)",
     to: "Ayia Napa",
-    distance: "165 km",
+    distance: "170 km",
     prices: { taxi: 180, bigTaxi: 240 },
     extra:
       "Private long-distance taxi from Paphos Airport to Ayia Napa. You stay in one car for the whole journey, with space for luggage and child seats on request.",
@@ -139,7 +139,7 @@ export const transferPages: TransferPage[] = [
     h1: "Paphos Airport to Protaras",
     from: "Paphos Airport (PFO)",
     to: "Protaras",
-    distance: "175 km",
+    distance: "179 km",
     prices: { taxi: 200, bigTaxi: 260 },
     extra:
       "Private long-distance taxi from Paphos Airport to Protaras. Direct to your hotel or address, without a shared coach or extra stops.",
