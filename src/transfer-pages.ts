@@ -139,7 +139,7 @@ export const transferPages: TransferPage[] = [
     h1: "Paphos Airport to Protaras",
     from: "Paphos Airport (PFO)",
     to: "Protaras",
-    distance: "179 km",
+    distance: "180 km",
     prices: { taxi: 200, bigTaxi: 260 },
     extra:
       "Private long-distance taxi from Paphos Airport to Protaras. Direct to your hotel or address, without a shared coach or extra stops.",
