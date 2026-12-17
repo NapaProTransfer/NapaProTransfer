@@ -1,4 +1,4 @@
-import { Car, Mail, MessageCircle, Phone } from "lucide-react";
+import { Car, MessageCircle, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, WA_BASE } from "@/content";
 import { allPages, priceCopy } from "@/transfer-pages";
 
@@ -12,8 +12,6 @@ export const SITE_LANGS: { id: SiteLang; label: string }[] = [
   { id: "he", label: "עברית" },
   { id: "de", label: "Deutsch" },
 ];
-
-export const EMAIL = "costastaxiservice@gmail.com";
 
 type ChromeCopy = {
   subtitle: string;
@@ -275,12 +273,6 @@ export function SiteFooter({ lang, home = false }: { lang: SiteLang; home?: bool
               <a href={WA_BASE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-cream">
                 <MessageCircle className="size-4 text-gold" aria-hidden="true" />
                 {t.whatsapp}: {PHONE_DISPLAY}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 break-all text-mist hover:text-cream">
-                <Mail className="size-4 shrink-0 text-gold" aria-hidden="true" />
-                {EMAIL}
               </a>
             </li>
           </ul>

@@ -204,7 +204,7 @@ const ui = {
       },
       {
         q: "How can I book a transfer with NapaPro Transfers?",
-        a: "You can book directly via WhatsApp or phone at +357 99 963259, or via email at costastaxiservice@gmail.com. Pre-booked transfers operate 24/7.",
+        a: "You can book directly via WhatsApp or phone at +357 99 963259. Pre-booked transfers operate 24/7.",
       },
       {
         q: "What payment methods are accepted?",
@@ -295,7 +295,7 @@ const ui = {
       },
       {
         q: "Πώς κλείνω μεταφορά με το NapaPro Transfers;",
-        a: "Απευθείας μέσω WhatsApp ή τηλεφώνου στο +357 99 963259, ή με email στο costastaxiservice@gmail.com. Οι προκρατημένες μεταφορές λειτουργούν 24/7.",
+        a: "Απευθείας μέσω WhatsApp ή τηλεφώνου στο +357 99 963259. Οι προκρατημένες μεταφορές λειτουργούν 24/7.",
       },
       {
         q: "Ποιοι τρόποι πληρωμής γίνονται δεκτοί;",
@@ -385,7 +385,7 @@ const ui = {
       },
       {
         q: "Jak zarezerwować transfer z NapaPro Transfers?",
-        a: "Bezpośrednio przez WhatsApp lub telefon +357 99 963259, albo e-mail costastaxiservice@gmail.com. Wcześniejsze transfery działają 24/7.",
+        a: "Bezpośrednio przez WhatsApp lub telefon +357 99 963259. Wcześniejsze transfery działają 24/7.",
       },
       {
         q: "Jakie płatności są akceptowane?",
@@ -475,7 +475,7 @@ const ui = {
       },
       {
         q: "Comment réserver un transfert avec NapaPro Transfers ?",
-        a: "Directement par WhatsApp ou téléphone au +357 99 963259, ou par e-mail à costastaxiservice@gmail.com. Les transferts réservés fonctionnent 24h/24.",
+        a: "Directement par WhatsApp ou téléphone au +357 99 963259. Les transferts réservés fonctionnent 24h/24.",
       },
       {
         q: "Quels moyens de paiement acceptez-vous ?",
@@ -565,7 +565,7 @@ const ui = {
       },
       {
         q: "איך מזמינים הסעה ב-NapaPro Transfers?",
-        a: "ישירות ב-WhatsApp או בטלפון +357 99 963259, או במייל costastaxiservice@gmail.com. הסעות בהזמנה מראש פועלות 24/7.",
+        a: "ישירות ב-WhatsApp או בטלפון +357 99 963259. הסעות בהזמנה מראש פועלות 24/7.",
       },
       {
         q: "אילו אמצעי תשלום מתקבלים?",
@@ -655,7 +655,7 @@ const ui = {
       },
       {
         q: "Wie buche ich einen Transfer bei NapaPro Transfers?",
-        a: "Direkt per WhatsApp oder Telefon unter +357 99 963259, oder per E-Mail an costastaxiservice@gmail.com. Vorgebuchte Transfers laufen rund um die Uhr.",
+        a: "Direkt per WhatsApp oder Telefon unter +357 99 963259. Vorgebuchte Transfers laufen rund um die Uhr.",
       },
       {
         q: "Welche Zahlungsarten werden akzeptiert?",

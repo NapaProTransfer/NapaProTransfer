@@ -9,7 +9,6 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
       name: "NapaPro Transfers",
       url: "https://napaprotransfer.com",
       telephone: "+35799963259",
-      email: "costastaxiservice@gmail.com",
       currenciesAccepted: "EUR",
       paymentAccepted: "Cash, Credit Card",
       image: "https://napaprotransfer.com/fleet/seaside.jpg",
@@ -107,7 +106,7 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
           name: "How can I book a transfer with NapaPro Transfers?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You can book directly via WhatsApp or phone at +357 99 963259, or via email at costastaxiservice@gmail.com. Pre-booked transfers operate 24/7.",
+            text: "You can book directly via WhatsApp or phone at +357 99 963259. Pre-booked transfers operate 24/7.",
           },
         },
         {
