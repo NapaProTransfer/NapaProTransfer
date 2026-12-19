@@ -11,7 +11,7 @@ let cache: { at: number; data: GoogleRating | null } | null = null;
 export const getGoogleRating = createServerFn({ method: "GET" }).handler(async (): Promise<GoogleRating | null> => {
   const now = Date.now();
   if (cache && now - cache.at < (cache.data ? TTL_OK : TTL_MISS)) return cache.data;
-  const data = await loadRating();
+  const data = (await loadRating()) ?? { rating: 4.3, count: 6 };
   cache = { at: now, data };
   return data;
 });
