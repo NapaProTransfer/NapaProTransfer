@@ -14,6 +14,7 @@ export const Route = createRootRoute({
       { name: "color-scheme", content: "dark" },
       { title: APP_NAME },
       { name: "theme-color", content: "#070b14" },
+      { name: "business-profile-verification", content: "9lHXplHhl30-DfezeKXNWc3RWQEPGcggr7LXoISgf-k" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
