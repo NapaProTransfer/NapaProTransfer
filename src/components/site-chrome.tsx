@@ -174,7 +174,6 @@ export function SiteHeader({
   const t = chrome[lang];
   const prefix = home ? "" : localizedPath(lang, null);
   const nav = [
-    { href: `${prefix}#prices`, label: priceCopy[lang].prices },
     { href: `${prefix}#routes`, label: t.routes },
     { href: `${prefix}#fleet`, label: t.fleet },
     { href: `${prefix}#faq`, label: t.faq },
@@ -249,11 +248,6 @@ export function SiteFooter({ lang, home = false }: { lang: SiteLang; home?: bool
                 </a>
               </li>
             ))}
-            <li>
-              <a href={`${prefix}#prices`} className="text-mist hover:text-cream">
-                {priceCopy[lang].title}
-              </a>
-            </li>
             <li>
               <a href={`${prefix}#faq`} className="text-mist hover:text-cream">
                 {t.faq}
