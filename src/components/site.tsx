@@ -698,12 +698,69 @@ const estimateLabel: Record<Lang, string> = {
   de: "Geschätzter Preis für Ihre Strecke",
 };
 
+// Every Ayia Napa / Protaras area, beach, street and hotel name we can list,
+// so a customer typing only "Alion Hotel" or "Nissi Beach" still gets a price.
+const AYIA_PLACES = [
+  "ayia napa", "agia napa", "αγια ναπ", "איה נאפה", "5330", "5340", "5341", "5343",
+  // areas, beaches, streets
+  "nissi", "makronissos", "macronissos", "makronisos", "kryo nero", "kryou nerou",
+  "grecian bay", "grecian sands", "sandy bay", "ayia napa marina", "napa marina",
+  "ayia thekla", "agia thekla", "konnos", "cape greco", "cavo greco", "kavo greko",
+  "limanaki", "pernera beach ayia", "vathia gonia", "glyki nero", "pantachou",
+  "bar street", "ayia napa harbour", "ayia napa harbor", "ayia napa square",
+  "archbishop makarios", "makariou avenue ayia", "1st october street",
+  // hotels and apartments
+  "adams beach", "alion", "amanti", "amarande", "aeneas", "mare village ayia",
+  "chrysomare", "grecian bay hotel", "nissiblu", "olympic lagoon", "vassos nissi",
+  "asterias beach", "dome beach", "faros hotel", "florida hotel", "freij", "ramada ayia",
+  "melissi", "napa plaza", "nelia", "nestor", "nissiana", "okeanos", "pavlonapa",
+  "pavlo napa", "sancta napa", "sungarden", "the nines", "tofinis", "amethyst napa",
+  "anesis", "anonymous beach", "christofinia", "corfu hotel", "eleana", "limanaki beach",
+  "margadina", "marina hotel ayia", "napa jay", "napa mermaid", "new famagusta",
+  "nicolas color", "nicholas color", "piere anne", "piere-anne", "seasons hotel ayia",
+  "stamatia", "sun n blue", "tasia maris", "chrysland", "cornelia hotel", "fedrania",
+  "kkaras", "olympic bay", "pambos napa", "napasol", "blue harbour boutique",
+  "marenapa", "river rock hotel", "euronapa", "evabelle", "loutsiana", "melpo",
+  "mon repos", "sunwing sandy", "a. maos", "alexia hotel", "androthea", "anthea hotel",
+  "aphelandra", "christabelle", "cosmelenia", "eligonia", "florence apartments ayia",
+  "green bungalows", "kaos hotel", "konnos bay hotel", "lantiana napa", "liquid hotel",
+  "macronissos village", "napa prince", "paul marie", "pavlinia", "petrosana",
+  "philippiana", "senator hotel", "tsokkos holiday", "agrino", "carina hotel ayia",
+  "rio napa", "aya resort", "so nice beach", "aketea", "aktea beach", "nissilant",
+  "napa suites", "sunprime ayia", "sunprime napa",
+];
+
+const PROTARAS_PLACES = [
+  "protaras", "πρωταρ", "פרוטארס", "5296", "5311", "5312", "5313", "5314",
+  // areas and beaches
+  "fig tree bay", "pernera", "kapparis", "agia triada", "ayia triada", "konnos bay protaras",
+  "green bay", "sandy bay protaras", "vrissoudia", "kalamies", "louma beach",
+  "ellines beach", "minas beach", "glyfades", "nissia beach protaras",
+  // hotels and apartments
+  "capo bay", "sunrise pearl", "sunrise jade", "sunrise beach", "sunrise gardens",
+  "sunrise emerald", "vrissiana", "vrissaki", "constantinos the great", "king jason protaras",
+  "iliada beach", "vangelis hotel", "odessa beach", "silver sands", "flamingo paradise",
+  "blue ivy", "protaras plaza", "chrystalla", "andreotis", "happy days protaras",
+  "lantiana gardens", "melini hotel", "nausicaa", "astreas", "alva hotel",
+  "adelais bay", "amore protaras", "anais bay", "anastasia beach", "antigoni hotel",
+  "aqua blue", "bohemian gardens", "cavo maris", "cavo zoe", "crystal springs",
+  "golden coast", "kapetanios bay", "kokkinos boutique", "leonardo crystal cove",
+  "livas hotel", "louis althea", "st. elias resort", "st elias resort", "malama beach",
+  "mandalena", "mandali hotel", "maris grand", "marlita beach", "myroandrou",
+  "narcissos waterpark", "papantonia", "pernera beach hotel", "seagull hotel",
+  "smartline protaras", "sun palace protaras", "sunprime protaras", "tetyk",
+  "toxotis", "tsokkos gardens", "tsokkos protaras", "windmills hotel",
+  "captain pier", "captain karas", "papouis protaras", "infinity blu",
+  "anastasia hotel pernera", "maricosta", "adelais", "golden star protaras",
+  "evalena beach", "althea beach", "crystal cove",
+];
+
 function placeKind(text: string): "larnaca" | "paphos" | "ayia" | "protaras" | null {
   const t = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   if (/larnaca|larnaka|λαρνακ|לרנקה/.test(t)) return "larnaca";
   if (/paphos|pafos|παφ|פאפוס/.test(t)) return "paphos";
-  if (/ayia napa|agia napa|αγια ναπ|איה נאפה/.test(t)) return "ayia";
-  if (/protaras|πρωταρ|פרוטארס/.test(t)) return "protaras";
+  if (AYIA_PLACES.some((p) => t.includes(p))) return "ayia";
+  if (PROTARAS_PLACES.some((p) => t.includes(p))) return "protaras";
   return null;
 }
 
