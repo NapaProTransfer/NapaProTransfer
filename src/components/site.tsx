@@ -201,7 +201,7 @@ const ui = {
     faq: [
       {
         q: "How much does a private taxi from Larnaca Airport to Ayia Napa or Protaras cost?",
-        a: "Larnaca Airport to Ayia Napa: taxi from €65, big taxi from €80. Larnaca Airport to Protaras: taxi from €75, big taxi from €90. The exact fixed price is confirmed on WhatsApp before you travel, depending on the address, passengers and luggage. No payment is taken on this website.",
+        a: "Larnaca Airport to Ayia Napa: taxi from €65, big taxi from €80. Larnaca Airport to Protaras: taxi from €75, big taxi from €90. Paphos Airport to Ayia Napa: taxi from €180, big taxi from €240. Paphos Airport to Protaras: taxi from €200, big taxi from €260. The exact fixed price is confirmed on WhatsApp before you travel, depending on the address, passengers and luggage. No payment is taken on this website.",
       },
       {
         q: "How can I book a transfer with NapaPro Transfers?",
@@ -292,7 +292,7 @@ const ui = {
     faq: [
       {
         q: "Πόσο κοστίζει ιδιωτικό ταξί από το αεροδρόμιο Λάρνακας προς Αγία Νάπα ή Πρωταρά;",
-        a: "Αεροδρόμιο Λάρνακας προς Αγία Νάπα: ταξί από €65, μεγάλο ταξί από €80. Αεροδρόμιο Λάρνακας προς Πρωταρά: ταξί από €75, μεγάλο ταξί από €90. Η ακριβής σταθερή τιμή επιβεβαιώνεται στο WhatsApp πριν το ταξίδι, ανάλογα με διεύθυνση, άτομα και αποσκευές. Δεν γίνεται πληρωμή σε αυτή τη σελίδα.",
+        a: "Αεροδρόμιο Λάρνακας προς Αγία Νάπα: ταξί από €65, μεγάλο ταξί από €80. Αεροδρόμιο Λάρνακας προς Πρωταρά: ταξί από €75, μεγάλο ταξί από €90. Αεροδρόμιο Πάφου προς Αγία Νάπα: ταξί από €180, μεγάλο ταξί από €240. Αεροδρόμιο Πάφου προς Πρωταρά: ταξί από €200, μεγάλο ταξί από €260. Η ακριβής σταθερή τιμή επιβεβαιώνεται στο WhatsApp πριν το ταξίδι, ανάλογα με διεύθυνση, άτομα και αποσκευές. Δεν γίνεται πληρωμή σε αυτή τη σελίδα.",
       },
       {
         q: "Πώς κλείνω μεταφορά με το NapaPro Transfers;",
@@ -382,7 +382,7 @@ const ui = {
     faq: [
       {
         q: "Ile kosztuje prywatna taksówka z lotniska Larnaka do Ayia Napa lub Protaras?",
-        a: "Lotnisko Larnaka do Ayia Napa: taksówka od €65, duża taksówka od €80. Lotnisko Larnaka do Protaras: taksówka od €75, duża taksówka od €90. Dokładną stałą cenę potwierdzamy na WhatsApp przed podróżą, zależnie od adresu, liczby osób i bagażu. Na tej stronie nie pobieramy płatności.",
+        a: "Lotnisko Larnaka do Ayia Napa: taksówka od €65, duża taksówka od €80. Lotnisko Larnaka do Protaras: taksówka od €75, duża taksówka od €90. Lotnisko Pafos do Ayia Napa: taksówka od €180, duża taksówka od €240. Lotnisko Pafos do Protaras: taksówka od €200, duża taksówka od €260. Dokładną stałą cenę potwierdzamy na WhatsApp przed podróżą, zależnie od adresu, liczby osób i bagażu. Na tej stronie nie pobieramy płatności.",
       },
       {
         q: "Jak zarezerwować transfer z NapaPro Transfers?",
@@ -472,7 +472,7 @@ const ui = {
     faq: [
       {
         q: "Quel est le prix d'un taxi privé de l'aéroport de Larnaca vers Ayia Napa ou Protaras ?",
-        a: "Aéroport de Larnaca vers Ayia Napa : taxi dès €65, grand taxi dès €80. Aéroport de Larnaca vers Protaras : taxi dès €75, grand taxi dès €90. Le prix fixe exact est confirmé sur WhatsApp avant le trajet, selon l'adresse, les passagers et les bagages. Aucun paiement n'est pris sur ce site.",
+        a: "Aéroport de Larnaca vers Ayia Napa : taxi dès €65, grand taxi dès €80. Aéroport de Larnaca vers Protaras : taxi dès €75, grand taxi dès €90. Aéroport de Paphos vers Ayia Napa : taxi dès €180, grand taxi dès €240. Aéroport de Paphos vers Protaras : taxi dès €200, grand taxi dès €260. Le prix fixe exact est confirmé sur WhatsApp avant le trajet, selon l'adresse, les passagers et les bagages. Aucun paiement n'est pris sur ce site.",
       },
       {
         q: "Comment réserver un transfert avec NapaPro Transfers ?",
@@ -562,7 +562,7 @@ const ui = {
     faq: [
       {
         q: "כמה עולה מונית פרטית משדה התעופה לרנקה לאיה נאפה או לפרוטארס?",
-        a: "משדה התעופה לרנקה לאיה נאפה: מונית החל מ־€65, מונית גדולה החל מ־€80. משדה התעופה לרנקה לפרוטארס: מונית החל מ־€75, מונית גדולה החל מ־€90. המחיר הקבוע המדויק מאושר ב-WhatsApp לפני הנסיעה, לפי הכתובת, הנוסעים והמזוודות. אין תשלום באתר הזה.",
+        a: "משדה התעופה לרנקה לאיה נאפה: מונית החל מ־€65, מונית גדולה החל מ־€80. משדה התעופה לרנקה לפרוטארס: מונית החל מ־€75, מונית גדולה החל מ־€90. משדה התעופה פאפוס לאיה נאפה: מונית החל מ־€180, מונית גדולה החל מ־€240. משדה התעופה פאפוס לפרוטארס: מונית החל מ־€200, מונית גדולה החל מ־€260. המחיר הקבוע המדויק מאושר ב-WhatsApp לפני הנסיעה, לפי הכתובת, הנוסעים והמזוודות. אין תשלום באתר הזה.",
       },
       {
         q: "איך מזמינים הסעה ב-NapaPro Transfers?",
@@ -652,7 +652,7 @@ const ui = {
     faq: [
       {
         q: "Was kostet ein privates Taxi vom Flughafen Larnaca nach Ayia Napa oder Protaras?",
-        a: "Flughafen Larnaca nach Ayia Napa: Taxi ab €65, großes Taxi ab €80. Flughafen Larnaca nach Protaras: Taxi ab €75, großes Taxi ab €90. Der genaue Festpreis wird vor der Fahrt per WhatsApp bestätigt, je nach Adresse, Personen und Gepäck. Auf dieser Seite wird nicht bezahlt.",
+        a: "Flughafen Larnaca nach Ayia Napa: Taxi ab €65, großes Taxi ab €80. Flughafen Larnaca nach Protaras: Taxi ab €75, großes Taxi ab €90. Flughafen Paphos nach Ayia Napa: Taxi ab €180, großes Taxi ab €240. Flughafen Paphos nach Protaras: Taxi ab €200, großes Taxi ab €260. Der genaue Festpreis wird vor der Fahrt per WhatsApp bestätigt, je nach Adresse, Personen und Gepäck. Auf dieser Seite wird nicht bezahlt.",
       },
       {
         q: "Wie buche ich einen Transfer bei NapaPro Transfers?",
@@ -687,6 +687,39 @@ const reviewLine: Record<Lang, (n: number) => string> = {
   he: (n) => (n === 1 ? "ביקורת אחת בגוגל" : `${n} ביקורות בגוגל`),
   de: (n) => (n === 1 ? "1 Google-Bewertung" : `${n} Google-Bewertungen`),
 };
+
+
+const estimateLabel: Record<Lang, string> = {
+  en: "Estimated price for your route",
+  el: "Εκτιμώμενη τιμή για τη διαδρομή σας",
+  pl: "Szacunkowa cena za Twoją trasę",
+  fr: "Prix estimé pour votre trajet",
+  he: "מחיר משוער למסלול שלך",
+  de: "Geschätzter Preis für Ihre Strecke",
+};
+
+function placeKind(text: string): "larnaca" | "paphos" | "ayia" | "protaras" | null {
+  const t = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (/larnaca|larnaka|λαρνακ|לרנקה/.test(t)) return "larnaca";
+  if (/paphos|pafos|παφ|פאפוס/.test(t)) return "paphos";
+  if (/ayia napa|agia napa|αγια ναπ|איה נאפה/.test(t)) return "ayia";
+  if (/protaras|πρωταρ|פרוטארס/.test(t)) return "protaras";
+  return null;
+}
+
+function routePrice(pickup: string, dest: string): { taxi: number; bigTaxi: number } | null {
+  const a = placeKind(pickup);
+  const b = placeKind(dest);
+  if (!a || !b || a === b) return null;
+  const key = [a, b].sort().join("-");
+  const prices: Record<string, { taxi: number; bigTaxi: number }> = {
+    "ayia-larnaca": { taxi: 65, bigTaxi: 80 },
+    "larnaca-protaras": { taxi: 75, bigTaxi: 90 },
+    "ayia-paphos": { taxi: 180, bigTaxi: 240 },
+    "paphos-protaras": { taxi: 200, bigTaxi: 260 },
+  };
+  return prices[key] ?? null;
+}
 
 function waLink(text: string) {
   return `${WA_BASE}?text=${encodeURIComponent(text)}`;
@@ -775,6 +808,8 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
     setDest(pickup);
   }
 
+  const estimate = routePrice(pickup, dest);
+
   const message = [
     "NapaPro Transfers booking",
     `Name: ${name.trim()}`,
@@ -787,6 +822,7 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
     `Baby seats: ${seats}`,
     `Flight: ${flight.trim() || "-"}`,
     `Payment: ${pay === "card" ? "Card" : "Cash"}`,
+    ...(estimate ? [`Estimated price: taxi from €${estimate.taxi}, big taxi from €${estimate.bigTaxi}`] : []),
     ...(returnTrip ? [`Return date: ${returnDate}`, `Return time: ${returnTime}`] : []),
   ].join("\n");
 
@@ -995,6 +1031,16 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
                 </button>
               ))}
             </div>
+            {estimate ? (
+              <div className="mt-4 rounded-2xl border border-gold/50 bg-ink p-4" aria-live="polite">
+                <p className="text-[11px] font-medium uppercase tracking-widest text-gold">{estimateLabel[lang]}</p>
+                <p className="mt-2 text-base">
+                  {priceCopy[lang].taxi} {priceCopy[lang].from} <span className="font-semibold text-gold">€{estimate.taxi}</span>
+                  {" · "}
+                  {priceCopy[lang].bigTaxi} {priceCopy[lang].from} <span className="font-semibold text-gold">€{estimate.bigTaxi}</span>
+                </p>
+              </div>
+            ) : null}
             <p className="mt-3 text-xs leading-relaxed text-inksoft">{t.priceAsk}</p>
             <button type="submit" className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 bg-gold text-base font-semibold text-ink">
               <MessageCircle className="size-4" aria-hidden="true" />

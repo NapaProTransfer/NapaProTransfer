@@ -104,7 +104,7 @@ export const SEO_SCHEMA_JSON = JSON.stringify({
           name: "How much does a private taxi from Larnaca Airport to Ayia Napa or Protaras cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Larnaca Airport to Ayia Napa: taxi from €65, big taxi from €80. Larnaca Airport to Protaras: taxi from €75, big taxi from €90. The exact fixed price is confirmed on WhatsApp before you travel, depending on the address, passengers and luggage. No payment is taken on this website.",
+            text: "Larnaca Airport to Ayia Napa: taxi from €65, big taxi from €80. Larnaca Airport to Protaras: taxi from €75, big taxi from €90. Paphos Airport to Ayia Napa: taxi from €180, big taxi from €240. Paphos Airport to Protaras: taxi from €200, big taxi from €260. The exact fixed price is confirmed on WhatsApp before you travel, depending on the address, passengers and luggage. No payment is taken on this website.",
           },
         },
         {
