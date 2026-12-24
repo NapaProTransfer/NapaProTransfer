@@ -731,7 +731,7 @@ const AYIA_PLACES = [
 ];
 
 const PROTARAS_PLACES = [
-  "protaras", "πρωταρ", "פרוטארס", "5296", "5311", "5312", "5313", "5314",
+  "protaras", "paralimni", "παραλιμν", "πρωταρ", "פרוטארס", "5296", "5311", "5312", "5313", "5314",
   // areas and beaches
   "fig tree bay", "pernera", "kapparis", "agia triada", "ayia triada", "konnos bay protaras",
   "green bay", "sandy bay protaras", "vrissoudia", "kalamies", "louma beach",
@@ -778,6 +778,52 @@ function routePrice(pickup: string, dest: string): { taxi: number; bigTaxi: numb
   return prices[key] ?? null;
 }
 
+type GeoPlace = { label: string; kind: "ayia" | "protaras" | null };
+
+function classifyGeo(item: {
+  lat?: string;
+  lon?: string;
+  display_name?: string;
+  address?: Record<string, string>;
+}): "ayia" | "protaras" | null {
+  const a = item.address ?? {};
+  const text = [a.town, a.city, a.municipality, a.county, a.village, a.suburb, item.display_name]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  if (/αγια ναπ|αγία νάπ|ayia napa|agia napa/.test(text)) return "ayia";
+  if (/παραλιμν|paralimni|protaras|πρωταρ/.test(text)) return "protaras";
+  const pc = a.postcode ?? "";
+  if (["5330", "5340", "5341", "5343"].includes(pc)) return "ayia";
+  if (["5296", "5311", "5312", "5313", "5314"].includes(pc)) return "protaras";
+  const lat = Number(item.lat);
+  const lon = Number(item.lon);
+  if (lat >= 34.94 && lat <= 35.09 && lon >= 33.93 && lon <= 34.1) {
+    return lat >= 35.005 ? "protaras" : "ayia";
+  }
+  return null;
+}
+
+async function searchPlaces(query: string): Promise<GeoPlace[]> {
+  const url =
+    "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5" +
+    "&countrycodes=cy&viewbox=33.9,35.15,34.15,34.9&q=" +
+    encodeURIComponent(query);
+  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!res.ok) return [];
+  const data = (await res.json()) as Array<{
+    name?: string;
+    display_name?: string;
+    lat?: string;
+    lon?: string;
+    address?: Record<string, string>;
+  }>;
+  return data.map((item) => ({
+    label: (item.display_name ?? item.name ?? query).split(",").slice(0, 3).join(","),
+    kind: classifyGeo(item),
+  }));
+}
+
 function waLink(text: string) {
   return `${WA_BASE}?text=${encodeURIComponent(text)}`;
 }
@@ -811,6 +857,8 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
   const [shot, setShot] = useState<number | "legal" | null>(null);
   const [google, setGoogle] = useState<GoogleRating | null>(null);
   const [mapSrc, setMapSrc] = useState("");
+  const [suggest, setSuggest] = useState<{ field: "pickup" | "dest"; items: GeoPlace[] } | null>(null);
+  const [geoKind, setGeoKind] = useState<{ text: string; kind: "ayia" | "protaras" } | null>(null);
   const t = ui[lang];
 
 
@@ -849,6 +897,58 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
     return () => window.clearTimeout(timer);
   }, [pickup, dest, lang]);
 
+  // Live place search: any address, villa or hotel in Cyprus can be found,
+  // so the price shows even for places that are not in the built-in lists.
+  useEffect(() => {
+    const known = routePrice(pickup, dest);
+    if (known) return;
+    const a = placeKind(pickup);
+    const b = placeKind(dest);
+    const unknown =
+      (a === "larnaca" || a === "paphos") && !b && dest.trim().length >= 4
+        ? dest.trim()
+        : (b === "larnaca" || b === "paphos") && !a && pickup.trim().length >= 4
+          ? pickup.trim()
+          : null;
+    if (!unknown) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      searchPlaces(unknown)
+        .then((items) => {
+          const hit = items.find((i) => i.kind);
+          if (active && hit?.kind) setGeoKind({ text: unknown, kind: hit.kind });
+        })
+        .catch(() => {});
+    }, 600);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [pickup, dest]);
+
+  function onPlaceInput(field: "pickup" | "dest", value: string) {
+    if (field === "pickup") setPickup(value);
+    else setDest(value);
+    if (value.trim().length < 3 || placeKind(value)) {
+      setSuggest(null);
+      return;
+    }
+    window.setTimeout(() => {
+      searchPlaces(value.trim())
+        .then((items) => {
+          if (items.length) setSuggest({ field, items });
+        })
+        .catch(() => {});
+    }, 450);
+  }
+
+  function pickSuggestion(field: "pickup" | "dest", item: GeoPlace) {
+    if (field === "pickup") setPickup(item.label);
+    else setDest(item.label);
+    if (item.kind) setGeoKind({ text: item.label, kind: item.kind });
+    setSuggest(null);
+  }
+
   function chooseLang(next: Lang) {
     localStorage.setItem(LANG_KEY, next);
     window.location.assign(localizedPath(next, null));
@@ -865,7 +965,14 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
     setDest(pickup);
   }
 
-  const estimate = routePrice(pickup, dest);
+  const estimate =
+    routePrice(pickup, dest) ??
+    (geoKind && (geoKind.text === pickup.trim() || geoKind.text === dest.trim())
+      ? routePrice(
+          placeKind(pickup) ? pickup : geoKind.kind === "ayia" ? "Ayia Napa" : "Protaras",
+          placeKind(dest) ? dest : geoKind.kind === "ayia" ? "Ayia Napa" : "Protaras",
+        )
+      : null);
 
   const message = [
     "NapaPro Transfers booking",
@@ -987,9 +1094,23 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
                   enterKeyHint="next"
                   value={pickup}
                   placeholder={t.pickupPh}
-                  onChange={(e) => setPickup(e.target.value)}
+                  onChange={(e) => onPlaceInput("pickup", e.target.value)}
                 />
               </label>
+              {suggest?.field === "pickup" ? (
+                <div className="mt-2 overflow-hidden rounded-xl border border-line">
+                  {suggest.items.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      className="block w-full bg-ink px-3 py-2.5 text-left text-sm text-cream"
+                      onClick={() => pickSuggestion("pickup", item)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <button
                 type="button"
                 className="mx-auto mt-3 flex size-11 items-center justify-center rounded-full border border-gold text-gold"
@@ -1007,9 +1128,23 @@ export function Site({ initialLang = "en" }: { initialLang?: SiteLang } = {}) {
                   enterKeyHint="next"
                   value={dest}
                   placeholder={t.dropPh}
-                  onChange={(e) => setDest(e.target.value)}
+                  onChange={(e) => onPlaceInput("dest", e.target.value)}
                 />
               </label>
+              {suggest?.field === "dest" ? (
+                <div className="mt-2 overflow-hidden rounded-xl border border-line">
+                  {suggest.items.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      className="block w-full bg-ink px-3 py-2.5 text-left text-sm text-cream"
+                      onClick={() => pickSuggestion("dest", item)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <div className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <label className="block text-[11px] font-medium uppercase tracking-widest text-mist">
                   {t.when}
