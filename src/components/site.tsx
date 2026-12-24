@@ -731,7 +731,7 @@ const AYIA_PLACES = [
 ];
 
 const PROTARAS_PLACES = [
-  "protaras", "paralimni", "παραλιμν", "πρωταρ", "פרוטארס", "5296", "5311", "5312", "5313", "5314",
+  "protaras", "protara avenue", "protara ave", "paralimni", "παραλιμν", "πρωταρ", "פרוטארס", "5296", "5311", "5312", "5313", "5314",
   // areas and beaches
   "fig tree bay", "pernera", "kapparis", "agia triada", "ayia triada", "konnos bay protaras",
   "green bay", "sandy bay protaras", "vrissoudia", "kalamies", "louma beach",
